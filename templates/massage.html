@@ -1,0 +1,430 @@
+<section id="messages-page" 
+         data-title="سیستم پیام‌رسانی" 
+         data-breadcrumb="منشی / پیام‌رسانی"
+         data-script="massage"
+         class="max-w-7xl mx-auto">
+
+    <!-- هدر صفحه -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-900">💌 سیستم پیام‌رسانی منشی</h2>
+        <p class="text-slate-600 mt-1">ارسال پیامک اطلاع‌رسانی، تخفیف و یادآوری به بیماران و پزشکان</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <!-- پیام‌های ارسالی امروز -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">امروز</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="today-sent">24</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        توسط: <span class="text-blue-600 font-semibold" id="operator-name">منشی</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center ring-1 ring-indigo-100">
+                    📊
+                </div>
+            </div>
+        </div>
+
+        <!-- بیماران دریافت‌کننده -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">بیماران فعال</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="active-patients">720</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        قادر به دریافت: <span class="text-emerald-600 font-semibold" id="receivable">715</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center ring-1 ring-emerald-100">
+                    🏥
+                </div>
+            </div>
+        </div>
+
+        <!-- پزشکان دریافت‌کننده -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">پزشکان فعال</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="active-doctors">8</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        در دسترس: <span class="text-blue-600 font-semibold" id="available-doctors">7</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center ring-1 ring-blue-100">
+                    👨‍⚕️
+                </div>
+            </div>
+        </div>
+
+        <!-- اعتبار پیامک -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">اعتبار پیامک</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="credit-balance">1,250</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        <span class="text-rose-600 font-semibold" id="credit-warning">15 روز</span> تا پایان
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center ring-1 ring-amber-100">
+                    ⚠️
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- دو ستون: فرم ارسال + ابزارهای منشی -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- فرم ارسال پیام (دو سوم صفحه) -->
+        <div class="lg:col-span-2">
+            <!-- کارت فرم ارسال -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+                <!-- هدر فرم -->
+                <div class="p-5 border-b border-slate-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">📤 ارسال پیام جدید</h3>
+                            <p class="text-[12px] text-slate-500 mt-1">توسط منشی کلینیک</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="showQuickTools()" 
+                                    class="text-sm px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+                                <span>⚡</span>
+                                <span>ابزار سریع</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- فرم -->
+                <div class="p-5 space-y-5">
+                    <!-- انتخاب مخاطبین -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-3">
+                            🎯 انتخاب مخاطبین
+                            <span class="text-[11px] text-slate-500 font-normal">(برای ارسال گروهی)</span>
+                        </label>
+                        
+                        <!-- فیلترهای پیشرفته -->
+                        <div class="mb-4 p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-[12px] text-slate-500 mb-1">وضعیت بیمار</label>
+                                    <select id="filter-patient-status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg">
+                                        <option value="">همه بیماران</option>
+                                        <option value="active">بیماران فعال</option>
+                                        <option value="new">بیماران جدید (۱ ماه اخیر)</option>
+                                        <option value="appointment">دارای نوبت آینده</option>
+                                        <option value="no-show">عدم حضور در نوبت</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[12px] text-slate-500 mb-1">آخرین ویزیت</label>
+                                    <select id="filter-last-visit" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg">
+                                        <option value="">همه زمان‌ها</option>
+                                        <option value="week">هفته گذشته</option>
+                                        <option value="month">ماه گذشته</option>
+                                        <option value="3months">۳ ماه گذشته</option>
+                                        <option value="6months">۶ ماه گذشته</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[12px] text-slate-500 mb-1">خدمات دریافت شده</label>
+                                    <select id="filter-services" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg">
+                                        <option value="">همه خدمات</option>
+                                        <option value="cleaning">جرم‌گیری</option>
+                                        <option value="filling">پرکردن</option>
+                                        <option value="root-canal">درمان ریشه</option>
+                                        <option value="surgery">جراحی</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- لیست انتخاب مخاطبین -->
+                        <div class="border border-slate-200 rounded-xl overflow-hidden max-h-60 overflow-y-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-slate-50">
+                                    <tr>
+                                        <th class="p-3 text-right">
+                                            <input type="checkbox" id="select-all" class="w-4 h-4">
+                                        </th>
+                                        <th class="p-3 text-right text-slate-600">نام بیمار</th>
+                                        <th class="p-3 text-right text-slate-600">شماره تماس</th>
+                                        <th class="p-3 text-right text-slate-600">آخرین ویزیت</th>
+                                        <th class="p-3 text-right text-slate-600">وضعیت</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recipients-list">
+                                    <!-- با JS پر می‌شود -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="mt-3 text-sm text-slate-600">
+                            انتخاب شده: <span id="selected-count" class="font-semibold">0</span> نفر از 
+                            <span id="total-recipients" class="font-semibold">0</span> بیمار
+                        </div>
+                    </div>
+
+                    <!-- نوع پیام -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-3">
+                            📋 نوع پیام
+                        </label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <button onclick="selectMessageType('reminder')" 
+                                    class="p-3 border-2 border-blue-200 bg-blue-50 rounded-xl text-right flex items-center justify-between group-active">
+                                <div class="text-right">
+                                    <div class="font-semibold text-slate-900">یادآوری</div>
+                                    <div class="text-[12px] text-slate-500">نوبت ویزیت</div>
+                                </div>
+                                <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                                    ⏰
+                                </div>
+                            </button>
+                            
+                            <button onclick="selectMessageType('promotion')" 
+                                    class="p-3 border-2 border-slate-200 rounded-xl text-right flex items-center justify-between hover:border-emerald-200 hover:bg-emerald-50">
+                                <div class="text-right">
+                                    <div class="font-semibold text-slate-900">تخفیف</div>
+                                    <div class="text-[12px] text-slate-500">پیشنهاد ویژه</div>
+                                </div>
+                                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                    🎁
+                                </div>
+                            </button>
+                            
+                            <button onclick="selectMessageType('announcement')" 
+                                    class="p-3 border-2 border-slate-200 rounded-xl text-right flex items-center justify-between hover:border-amber-200 hover:bg-amber-50">
+                                <div class="text-right">
+                                    <div class="font-semibold text-slate-900">اطلاعیه</div>
+                                    <div class="text-[12px] text-slate-500">تعطیلی، تغییرات</div>
+                                </div>
+                                <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+                                    📢
+                                </div>
+                            </button>
+                            
+                            <button onclick="selectMessageType('birthday')" 
+                                    class="p-3 border-2 border-slate-200 rounded-xl text-right flex items-center justify-between hover:border-rose-200 hover:bg-rose-50">
+                                <div class="text-right">
+                                    <div class="font-semibold text-slate-900">تولد</div>
+                                    <div class="text-[12px] text-slate-500">تبریک و هدیه</div>
+                                </div>
+                                <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
+                                    🎂
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- متن پیام -->
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">
+                            📝 متن پیام
+                            <button onclick="loadTemplate()" 
+                                    class="text-[11px] text-blue-600 hover:text-blue-800 mr-2">
+                                بارگذاری قالب
+                            </button>
+                        </label>
+                        <div class="relative">
+                            <textarea id="message-text" 
+                                      rows="4" 
+                                      class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                      placeholder="متن پیام خود را وارد کنید..."></textarea>
+                            <div class="absolute bottom-3 left-3 text-[11px] text-slate-500">
+                                <span id="char-count">0</span>/160 کاراکتر • 
+                                <span id="message-count">0</span> پیام
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تنظیمات ارسال -->
+                    <div class="bg-slate-50/50 p-4 rounded-xl border border-slate-200">
+                        <label class="block text-sm font-medium text-slate-700 mb-3">
+                            ⚙️ تنظیمات ارسال
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="send-to-doctors" class="w-4 h-4 text-blue-600">
+                                    <span class="text-sm text-slate-700">ارسال به پزشکان</span>
+                                </label>
+                            </div>
+                            <div>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="save-template" class="w-4 h-4 text-blue-600" checked>
+                                    <span class="text-sm text-slate-700">ذخیره قالب</span>
+                                </label>
+                            </div>
+                            <div>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="get-report" class="w-4 h-4 text-blue-600" checked>
+                                    <span class="text-sm text-slate-700">دریافت گزارش تحویل</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- دکمه ارسال -->
+                    <div class="pt-4 border-t border-slate-200">
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-slate-600">
+                                <span id="final-recipient-count">0</span> نفر • 
+                                هزینه: <span id="message-cost" class="font-semibold">0 تومان</span> • 
+                                زمان تخمینی: <span id="send-time-estimate" class="font-semibold">۲ دقیقه</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="previewMessage()" 
+                                        class="px-4 py-2 border border-slate-200 rounded-xl hover:bg-slate-50 text-sm">
+                                    پیش‌نمایش
+                                </button>
+                                <button onclick="sendMessages()" 
+                                        class="px-6 py-2 bg-slate-900 text-white rounded-xl hover:bg-slate-800 font-medium flex items-center gap-2">
+                                    <span>📨</span>
+                                    <span>ارسال پیام‌ها</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--  پنل ابزار منشی -->
+        <div class="space-y-6">
+            <!-- کارت ابزارهای سریع -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">⚡ ابزارهای سریع منشی</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">ارسال خودکار پیام‌های رایج</p>
+                </div>
+                <div class="p-5 space-y-3">
+                    <button onclick="sendAppointmentReminders()" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-blue-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">یادآوری نوبت فردا</div>
+                            <div class="text-[12px] text-slate-500">بیماران دارای نوبت فردا</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                            ⏰
+                        </div>
+                    </button>
+                    
+                    <button onclick="sendNoShowFollowup()" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-amber-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">پیگیری عدم حضور</div>
+                            <div class="text-[12px] text-slate-500">بیمارانی که نیامدند</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+                            ❌
+                        </div>
+                    </button>
+                    
+                    <button onclick="sendBirthdayWishes()" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-rose-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">تبریک تولد امروز</div>
+                            <div class="text-[12px] text-slate-500">بیماران متولد امروز</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
+                            🎂
+                        </div>
+                    </button>
+                    
+                    <button onclick="sendFollowupReminder()" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-emerald-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">پیگیری ویزیت</div>
+                            <div class="text-[12px] text-slate-500">بعد از ۶ ماه از آخرین ویزیت</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            🔄
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- کارت تاریخچه امروز -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-bold text-slate-900">📋 امروز</h3>
+                        <span class="text-xs text-slate-500" id="today-date">امروز</span>
+                    </div>
+                </div>
+                <div class="p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-600">ارسال شده</span>
+                        <span class="text-sm font-semibold text-slate-900">24 پیام</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-600">هزینه امروز</span>
+                        <span class="text-sm font-semibold text-slate-900">24,000 تومان</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-600">نرخ تحویل</span>
+                        <span class="text-sm font-semibold text-slate-900">98.5%</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-600">بازخورد دریافتی</span>
+                        <span class="text-sm font-semibold text-slate-900">8 مورد</span>
+                    </div>
+                    
+                    <div class="pt-3 border-t border-slate-200">
+                        <button onclick="viewTodayReport()" class="w-full px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm">
+                            گزارش کامل امروز
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت قالب‌های ذخیره شده -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">💾 قالب‌های من</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">قالب‌های ذخیره شده توسط شما</p>
+                </div>
+                <div class="p-5 space-y-2">
+                    <button onclick="loadSavedTemplate(1)" class="w-full text-right p-2 hover:bg-slate-50 rounded-lg text-sm">
+                        <div class="font-medium text-slate-900">یادآوری نوبت استاندارد</div>
+                        <div class="text-[12px] text-slate-500 truncate">نوبت ویزیت شما برای فردا ساعت...</div>
+                    </button>
+                    
+                    <button onclick="loadSavedTemplate(2)" class="w-full text-right p-2 hover:bg-slate-50 rounded-lg text-sm">
+                        <div class="font-medium text-slate-900">تخفیف نوروزی</div>
+                        <div class="text-[12px] text-slate-500 truncate">به مناسبت نوروز ۲۰٪ تخفیف...</div>
+                    </button>
+                    
+                    <button onclick="loadSavedTemplate(3)" class="w-full text-right p-2 hover:bg-slate-50 rounded-lg text-sm">
+                        <div class="font-medium text-slate-900">تعطیلی رسمی</div>
+                        <div class="text-[12px] text-slate-500 truncate">با احترام، به استحضار می‌رسانیم...</div>
+                    </button>
+                    
+                    <button onclick="manageTemplates()" class="w-full mt-3 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm">
+                        مدیریت قالب‌ها
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal-->
+<div id="previewModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <!-- JS -->
+</div>
+
+<!-- Modal ابزارهای سریع -->
+<div id="quickToolsModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <!-- JS -->
+</div>

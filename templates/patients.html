@@ -1,0 +1,2918 @@
+<section id="patients-page" 
+         data-title="پنل بیماران" 
+         data-breadcrumb="بیماران / پنل کاربری"
+         data-script="patients"
+         class="max-w-7xl mx-auto">
+
+    <!-- هدر صفحه -->
+    <div class="mb-6">
+        <div class="flex items-center justify-between">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900">👤 پنل کاربری بیماران</h2>
+                <p class="text-slate-600 mt-1">مدیریت نوبت‌ها، خدمات و اطلاعات پزشکی شما</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="text-right">
+                    <div class="text-sm font-semibold text-slate-900" id="patient-name">علی موسوی</div>
+                    <div class="text-[12px] text-slate-500" id="patient-id">کد بیمار: BN-001</div>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center text-lg">
+                    👤
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI Cards بیمار -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <!-- نوبت‌های آینده -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">نوبت‌های آینده</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="upcoming-appointments">2</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        نزدیک‌ترین: <span class="text-blue-600 font-semibold" id="next-appointment">فردا</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center ring-1 ring-blue-100">
+                    📅
+                </div>
+            </div>
+        </div>
+
+        <!-- نوبت‌های گذشته -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">نوبت‌های گذشته</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="past-appointments">8</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        آخرین: <span class="text-emerald-600 font-semibold" id="last-appointment">۱ هفته پیش</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center ring-1 ring-emerald-100">
+                    ✅
+                </div>
+            </div>
+        </div>
+
+        <!-- نسخه‌های فعال -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">نسخه‌های فعال</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="active-prescriptions">1</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        تا: <span class="text-amber-600 font-semibold" id="prescription-expiry">۲ هفته دیگر</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center ring-1 ring-amber-100">
+                    💊
+                </div>
+            </div>
+        </div>
+
+        <!-- پرداخت‌های معوق -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">پرداخت معوق</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="pending-payments">0</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        مبلغ: <span class="text-rose-600 font-semibold" id="pending-amount">0 تومان</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center ring-1 ring-rose-100">
+                    💰
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تب‌های اصلی بیمار -->
+    <div class="mb-6">
+        <div class="border-b border-slate-200">
+            <nav class="-mb-px flex space-x-8 space-x-reverse">
+                <button id="tab-services" 
+                        class="tab-button active py-3 px-4 border-b-2 font-medium text-sm"
+                        onclick="switchPatientTab('services')">
+                    🛠️ خدمات کلینیک
+                </button>
+                <button id="tab-book-appointment" 
+                        class="tab-button py-3 px-4 border-b-2 border-transparent font-medium text-sm text-slate-500 hover:text-slate-700 hover:border-slate-300"
+                        onclick="switchPatientTab('book-appointment')">
+                    📅 رزرو نوبت
+                </button>
+                <button id="tab-my-appointments" 
+                        class="tab-button py-3 px-4 border-b-2 border-transparent font-medium text-sm text-slate-500 hover:text-slate-700 hover:border-slate-300"
+                        onclick="switchPatientTab('my-appointments')">
+                    📋 نوبت‌های من
+                </button>
+                <button id="tab-medical-records" 
+                        class="tab-button py-3 px-4 border-b-2 border-transparent font-medium text-sm text-slate-500 hover:text-slate-700 hover:border-slate-300"
+                        onclick="switchPatientTab('medical-records')">
+                    🏥 پرونده پزشکی
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- محتوای تب خدمات -->
+    <div id="services-content" class="tab-content active">
+        <!-- کارت خدمات کلینیک -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden mb-6">
+            <!-- هدر -->
+            <div class="p-5 border-b border-slate-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">🛠️ خدمات تخصصی کلینیک</h3>
+                        <p class="text-[12px] text-slate-500 mt-1">لیست کامل خدمات دندانپزشکی با توضیحات و قیمت</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="service-category" class="text-sm px-3 py-2 border border-slate-200 rounded-xl bg-white">
+                            <option value="all">همه خدمات</option>
+                            <option value="prevention">پیشگیری و زیبایی</option>
+                            <option value="treatment">درمانی</option>
+                            <option value="surgery">جراحی</option>
+                            <option value="children">کودکان</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- لیست خدمات -->
+            <div class="p-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- خدمات ۱ -->
+                    <div class="border border-slate-200 rounded-xl p-4 hover:border-blue-500 hover:shadow-md transition-all">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-lg">
+                                🦷
+                            </div>
+                            <span class="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700">
+                                پیشگیری
+                            </span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-900 mb-2">جرم‌گیری کامل</h4>
+                        <p class="text-[12px] text-slate-600 mb-3">جرم‌گیری حرفه‌ای تمام دندان‌ها به همراه بروساژ و پالیش</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">800,000 تومان</div>
+                                <div class="text-[11px] text-slate-500">۴۵ دقیقه</div>
+                            </div>
+                            <button onclick="selectService(1)" 
+                                    class="text-xs px-3 py-1.5 bg-slate-900 text-white rounded-lg hover:bg-slate-800">
+                                انتخاب
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- خدمات ۲ -->
+                    <div class="border border-slate-200 rounded-xl p-4 hover:border-emerald-500 hover:shadow-md transition-all">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg">
+                                🏥
+                            </div>
+                            <span class="text-xs px-2 py-1 rounded-full bg-emerald-50 text-emerald-700">
+                                درمانی
+                            </span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-900 mb-2">درمان ریشه (عصب‌کشی)</h4>
+                        <p class="text-[12px] text-slate-600 mb-3">عصب‌کشی دندان با تجهیزات مدرن روتاری و تضمین کیفیت</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">1,500,000 تومان</div>
+                                <div class="text-[11px] text-slate-500">۹۰ دقیقه</div>
+                            </div>
+                            <button onclick="selectService(2)" 
+                                    class="text-xs px-3 py-1.5 bg-slate-900 text-white rounded-lg hover:bg-slate-800">
+                                انتخاب
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- خدمات ۳ -->
+                    <div class="border border-slate-200 rounded-xl p-4 hover:border-rose-500 hover:shadow-md transition-all">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-lg">
+                                🔪
+                            </div>
+                            <span class="text-xs px-2 py-1 rounded-full bg-rose-50 text-rose-700">
+                                جراحی
+                            </span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-900 mb-2">کشیدن دندان عقل</h4>
+                        <p class="text-[12px] text-slate-600 mb-3">کشیدن دندان عقل با بی‌حسی موضعی و مراقبت کامل بعد از عمل</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">750,000 تومان</div>
+                                <div class="text-[11px] text-slate-500">۲۰ دقیقه</div>
+                            </div>
+                            <button onclick="selectService(3)" 
+                                    class="text-xs px-3 py-1.5 bg-slate-900 text-white rounded-lg hover:bg-slate-800">
+                                انتخاب
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- خدمات ۴ -->
+                    <div class="border border-slate-200 rounded-xl p-4 hover:border-purple-500 hover:shadow-md transition-all">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center text-lg">
+                                ✨
+                            </div>
+                            <span class="text-xs px-2 py-1 rounded-full bg-purple-50 text-purple-700">
+                                زیبایی
+                            </span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-900 mb-2">لمینت سرامیکی</h4>
+                        <p class="text-[12px] text-slate-600 mb-3">لمینت سرامیکی برای اصلاح طرح لبخند و زیبایی دندان‌ها</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">3,500,000 تومان</div>
+                                <div class="text-[11px] text-slate-500">۶۰ دقیقه</div>
+                            </div>
+                            <button onclick="selectService(4)" 
+                                    class="text-xs px-3 py-1.5 bg-slate-900 text-white rounded-lg hover:bg-slate-800">
+                                انتخاب
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- خدمات ۵ -->
+                    <div class="border border-slate-200 rounded-xl p-4 hover:border-amber-500 hover:shadow-md transition-all">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-lg">
+                                👶
+                            </div>
+                            <span class="text-xs px-2 py-1 rounded-full bg-amber-50 text-amber-700">
+                                کودکان
+                            </span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-900 mb-2">فلورایدتراپی کودکان</h4>
+                        <p class="text-[12px] text-slate-600 mb-3">فلورایدتراپی مخصوص دندان‌های شیری برای پیشگیری از پوسیدگی</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">300,000 تومان</div>
+                                <div class="text-[11px] text-slate-500">۲۰ دقیقه</div>
+                            </div>
+                            <button onclick="selectService(5)" 
+                                    class="text-xs px-3 py-1.5 bg-slate-900 text-white rounded-lg hover:bg-slate-800">
+                                انتخاب
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- خدمات ۶ -->
+                    <div class="border border-slate-200 rounded-xl p-4 hover:border-indigo-500 hover:shadow-md transition-all">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg">
+                                ⭐
+                            </div>
+                            <span class="text-xs px-2 py-1 rounded-full bg-indigo-50 text-indigo-700">
+                                سفید کردن
+                            </span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-slate-900 mb-2">بلیچینگ (سفید کردن)</h4>
+                        <p class="text-[12px] text-slate-600 mb-3">سفید کردن دندان با لیزر و مواد مخصوص برای لبخند درخشان</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">2,500,000 تومان</div>
+                                <div class="text-[11px] text-slate-500">۴۵ دقیقه</div>
+                            </div>
+                            <button onclick="selectService(6)" 
+                                    class="text-xs px-3 py-1.5 bg-slate-900 text-white rounded-lg hover:bg-slate-800">
+                                انتخاب
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- کارت خدمات انتخاب شده -->
+        <div id="selected-service-card" class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-5 text-white mb-6 hidden">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold mb-1">🛠️ خدمت انتخاب شده</h3>
+                    <p class="text-sm opacity-90" id="selected-service-name">هیچ خدمتی انتخاب نشده است</p>
+                </div>
+                <button onclick="bookSelectedService()" 
+                        class="px-4 py-2 bg-white text-slate-900 rounded-xl hover:bg-slate-100 font-semibold">
+                    رزرو نوبت برای این خدمت
+                </button>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-4">
+                <div>
+                    <div class="text-sm opacity-90">قیمت</div>
+                    <div class="text-xl font-bold" id="selected-service-price">-</div>
+                </div>
+                <div>
+                    <div class="text-sm opacity-90">مدت زمان</div>
+                    <div class="text-xl font-bold" id="selected-service-duration">-</div>
+                </div>
+                <div>
+                    <div class="text-sm opacity-90">دسته‌بندی</div>
+                    <div class="text-xl font-bold" id="selected-service-category">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوای تب رزرو نوبت -->
+    <div id="book-appointment-content" class="tab-content hidden">
+        <!-- کارت رزرو نوبت -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+            <!-- هدر -->
+            <div class="p-5 border-b border-slate-200">
+                <h3 class="text-base font-bold text-slate-900">📅 رزرو نوبت جدید</h3>
+                <p class="text-[12px] text-slate-500 mt-1">انتخاب خدمت، پزشک و زمان مراجعه</p>
+            </div>
+
+            <!-- مراحل رزرو -->
+            <div class="p-5">
+                <!-- مرحله ۱: انتخاب خدمت -->
+                <div id="step1" class="mb-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center">۱</div>
+                        <h4 class="text-sm font-semibold text-slate-900">انتخاب خدمت</h4>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-slate-600 mb-2">نوع خدمت</label>
+                            <select id="appointment-service" class="w-full px-4 py-3 border border-slate-200 rounded-xl">
+                                <option value="">انتخاب کنید</option>
+                                <option value="1">جرم‌گیری کامل</option>
+                                <option value="2">درمان ریشه (عصب‌کشی)</option>
+                                <option value="3">کشیدن دندان عقل</option>
+                                <option value="4">لمینت سرامیکی</option>
+                                <option value="5">فلورایدتراپی کودکان</option>
+                                <option value="6">بلیچینگ (سفید کردن)</option>
+                                <option value="7">پرکردن دندان</option>
+                                <option value="8">ایمپلنت دندان</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-600 mb-2">توضیحات اضافی</label>
+                            <textarea id="appointment-notes" 
+                                      rows="2"
+                                      class="w-full px-4 py-3 border border-slate-200 rounded-xl"
+                                      placeholder="توضیحات، درد یا مشکل خاص..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 flex justify-end">
+                        <button onclick="nextStep(2)" 
+                                class="px-4 py-2 bg-slate-900 text-white rounded-xl hover:bg-slate-800">
+                            مرحله بعد →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- مرحله ۲: انتخاب پزشک -->
+                <div id="step2" class="mb-8 hidden">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center">۲</div>
+                        <h4 class="text-sm font-semibold text-slate-900">انتخاب پزشک</h4>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <!-- پزشک ۱ -->
+                        <div class="border border-slate-200 rounded-xl p-4 hover:border-blue-500 hover:shadow-md transition-all cursor-pointer doctor-card"
+                             data-doctor="1">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center text-lg">
+                                    👨‍⚕️
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-slate-900">دکتر رضایی</div>
+                                    <div class="text-[12px] text-slate-500">جراح لثه</div>
+                                </div>
+                            </div>
+                            <div class="text-sm text-slate-600 mb-2">تخصص در جراحی لثه و ایمپلنت</div>
+                            <div class="text-[12px] text-slate-500">
+                                <div>✅ امروز: ۳ نوبت خالی</div>
+                                <div>⭐ امتیاز: ۴.۸ از ۵</div>
+                            </div>
+                        </div>
+                        
+                        <!-- پزشک ۲ -->
+                        <div class="border border-slate-200 rounded-xl p-4 hover:border-emerald-500 hover:shadow-md transition-all cursor-pointer doctor-card"
+                             data-doctor="2">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 text-white flex items-center justify-center text-lg">
+                                    👩‍⚕️
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-slate-900">دکتر صالحی</div>
+                                    <div class="text-[12px] text-slate-500">ارتدنسی</div>
+                                </div>
+                            </div>
+                            <div class="text-sm text-slate-600 mb-2">متخصص ارتدنسی و زیبایی دندان</div>
+                            <div class="text-[12px] text-slate-500">
+                                <div>✅ فردا: ۴ نوبت خالی</div>
+                                <div>⭐ امتیاز: ۴.۹ از ۵</div>
+                            </div>
+                        </div>
+                        
+                        <!-- پزشک ۳ -->
+                        <div class="border border-slate-200 rounded-xl p-4 hover:border-amber-500 hover:shadow-md transition-all cursor-pointer doctor-card"
+                             data-doctor="3">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center text-lg">
+                                    👨‍⚕️
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-slate-900">دکتر محمدی</div>
+                                    <div class="text-[12px] text-slate-500">درمان ریشه</div>
+                                </div>
+                            </div>
+                            <div class="text-sm text-slate-600 mb-2">تخصص در درمان ریشه و اندودانتیکس</div>
+                            <div class="text-[12px] text-slate-500">
+                                <div>✅ پس‌فردا: ۵ نوبت خالی</div>
+                                <div>⭐ امتیاز: ۴.۷ از ۵</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between">
+                        <button onclick="prevStep(1)" 
+                                class="px-4 py-2 border border-slate-200 rounded-xl hover:bg-slate-50">
+                            ← مرحله قبل
+                        </button>
+                        <button onclick="nextStep(3)" 
+                                class="px-4 py-2 bg-slate-900 text-white rounded-xl hover:bg-slate-800">
+                            مرحله بعد →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- مرحله ۳: انتخاب زمان -->
+                <div id="step3" class="mb-8 hidden">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center">۳</div>
+                        <h4 class="text-sm font-semibold text-slate-900">انتخاب زمان مراجعه</h4>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- تقویم -->
+                        <div>
+                            <label class="block text-sm text-slate-600 mb-2">تاریخ مراجعه</label>
+                            <div class="border border-slate-200 rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <button onclick="prevMonth()" class="p-1 hover:bg-slate-100 rounded-lg">←</button>
+                                    <div class="font-semibold text-slate-900" id="current-month">بهمن ۱۴۰۲</div>
+                                    <button onclick="nextMonth()" class="p-1 hover:bg-slate-100 rounded-lg">→</button>
+                                </div>
+                                <div class="grid grid-cols-7 gap-2">
+                                    <div class="text-center text-sm text-slate-500">ش</div>
+                                    <div class="text-center text-sm text-slate-500">ی</div>
+                                    <div class="text-center text-sm text-slate-500">د</div>
+                                    <div class="text-center text-sm text-slate-500">س</div>
+                                    <div class="text-center text-sm text-slate-500">چ</div>
+                                    <div class="text-center text-sm text-slate-500">پ</div>
+                                    <div class="text-center text-sm text-slate-500">ج</div>
+                                    
+                                    <!--   JS   -->
+                                    <div id="calendar-days" class="col-span-7 grid grid-cols-7 gap-2">
+                                        <!-- روزها  -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- ساعات قابل رزرو -->
+                        <div>
+                            <label class="block text-sm text-slate-600 mb-2">ساعت مراجعه</label>
+                            <div class="border border-slate-200 rounded-xl p-4">
+                                <div class="text-sm text-slate-600 mb-3">ساعات خالی برای تاریخ انتخاب شده:</div>
+                                <div class="grid grid-cols-3 gap-2" id="time-slots">
+                                    <!--  JS   -->
+                                    <div class="text-center py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50 cursor-pointer time-slot">
+                                        ۰۹:۰۰
+                                    </div>
+                                    <div class="text-center py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50 cursor-pointer time-slot">
+                                        ۱۰:۳۰
+                                    </div>
+                                    <div class="text-center py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50 cursor-pointer time-slot">
+                                        ۱۲:۰۰
+                                    </div>
+                                    <div class="text-center py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50 cursor-pointer time-slot">
+                                        ۱۴:۰۰
+                                    </div>
+                                    <div class="text-center py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50 cursor-pointer time-slot">
+                                        ۱۵:۳۰
+                                    </div>
+                                    <div class="text-center py-2 border border-slate-200 rounded-lg text-sm hover:bg-slate-50 cursor-pointer time-slot">
+                                        ۱۷:۰۰
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-between">
+                        <button onclick="prevStep(2)" 
+                                class="px-4 py-2 border border-slate-200 rounded-xl hover:bg-slate-50">
+                            ← مرحله قبل
+                        </button>
+                        <button onclick="nextStep(4)" 
+                                class="px-4 py-2 bg-slate-900 text-white rounded-xl hover:bg-slate-800">
+                            مرحله بعد →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- مرحله ۴: تأیید نهایی -->
+                <div id="step4" class="hidden">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center">۴</div>
+                        <h4 class="text-sm font-semibold text-slate-900">تأیید نهایی</h4>
+                    </div>
+                    
+                    <!-- خلاصه نوبت -->
+                    <div class="bg-slate-50 rounded-xl p-5 mb-6">
+                        <h5 class="text-sm font-semibold text-slate-900 mb-4">📋 خلاصه نوبت شما</h5>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-slate-600">خدمت انتخاب شده</span>
+                                <span class="text-sm font-semibold text-slate-900" id="summary-service">جرم‌گیری کامل</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-slate-600">پزشک</span>
+                                <span class="text-sm font-semibold text-slate-900" id="summary-doctor">دکتر رضایی</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-slate-600">تاریخ مراجعه</span>
+                                <span class="text-sm font-semibold text-slate-900" id="summary-date">۱۴۰۲/۱۲/۱۵</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-slate-600">ساعت مراجعه</span>
+                                <span class="text-sm font-semibold text-slate-900" id="summary-time">۱۰:۳۰</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-slate-600">مدت زمان تخمینی</span>
+                                <span class="text-sm font-semibold text-slate-900" id="summary-duration">۴۵ دقیقه</span>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-slate-200 pt-3">
+                                <span class="text-base font-semibold text-slate-900">هزینه خدمت</span>
+                                <span class="text-lg font-bold text-slate-900" id="summary-price">800,000 تومان</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- توضیحات -->
+                    <div class="mb-6">
+                        <label class="block text-sm text-slate-600 mb-2">توضیحات برای پزشک (اختیاری)</label>
+                        <textarea id="final-notes" 
+                                  rows="3"
+                                  class="w-full px-4 py-3 border border-slate-200 rounded-xl"
+                                  placeholder="هر گونه توضیح، حساسیت یا اطلاعات مهم دیگر..."></textarea>
+                    </div>
+                    
+                    <div class="flex justify-between">
+                        <button onclick="prevStep(3)" 
+                                class="px-4 py-2 border border-slate-200 rounded-xl hover:bg-slate-50">
+                            ← مرحله قبل
+                        </button>
+                        <button onclick="confirmAppointment()" 
+                                class="px-6 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 font-semibold">
+                            ✅ تأیید و پرداخت
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوای تب نوبت‌های من -->
+    <div id="my-appointments-content" class="tab-content hidden">
+        <!-- کارت نوبت‌های من -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+            <!-- هدر -->
+            <div class="p-5 border-b border-slate-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">📋 نوبت‌های من</h3>
+                        <p class="text-[12px] text-slate-500 mt-1">لیست تمام نوبت‌های گذشته و آینده شما</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="appointment-filter" class="text-sm px-3 py-2 border border-slate-200 rounded-xl bg-white">
+                            <option value="all">همه نوبت‌ها</option>
+                            <option value="upcoming">آینده</option>
+                            <option value="past">گذشته</option>
+                            <option value="cancelled">لغو شده</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول نوبت‌ها -->
+            <div class="p-5">
+                <div class="space-y-4" id="appointments-list">
+                    <!--   JS   -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوای تب پرونده پزشکی -->
+    <div id="medical-records-content" class="tab-content hidden">
+        <!-- کارت پرونده پزشکی -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+            <!-- هدر -->
+            <div class="p-5 border-b border-slate-200
+                        <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">🏥 پرونده پزشکی من</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">سوابق پزشکی، نسخه‌ها و اطلاعات سلامت</p>
+                </div>
+                <button onclick="downloadMedicalReport()" 
+                        class="px-4 py-2 border border-slate-200 rounded-xl hover:bg-slate-50 text-sm flex items-center gap-2">
+                    <span>📥 دانلود گزارش کامل</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- محتوای پرونده پزشکی -->
+        <div class="p-5">
+            <!-- تب‌های جزئی پرونده -->
+            <div class="mb-6">
+                <div class="border-b border-slate-200">
+                    <nav class="-mb-px flex space-x-6 space-x-reverse overflow-x-auto">
+                        <button id="subtab-personal-info" 
+                                class="subtab-button py-2 px-3 border-b-2 font-medium text-sm text-slate-500 hover:text-slate-700 border-transparent"
+                                onclick="switchMedicalSubTab('personal-info')">
+                            👤 اطلاعات فردی
+                        </button>
+                        <button id="subtab-prescriptions" 
+                                class="subtab-button active py-2 px-3 border-b-2 font-medium text-sm border-blue-600 text-blue-600"
+                                onclick="switchMedicalSubTab('prescriptions')">
+                            💊 نسخه‌های من
+                        </button>
+                        <button id="subtab-treatment-history" 
+                                class="subtab-button py-2 px-3 border-b-2 font-medium text-sm text-slate-500 hover:text-slate-700 border-transparent"
+                                onclick="switchMedicalSubTab('treatment-history')">
+                            📋 سوابق درمانی
+                        </button>
+                        <button id="subtab-allergies" 
+                                class="subtab-button py-2 px-3 border-b-2 font-medium text-sm text-slate-500 hover:text-slate-700 border-transparent"
+                                onclick="switchMedicalSubTab('allergies')">
+                            ⚠️ حساسیت‌ها
+                        </button>
+                        <button id="subtab-radiology" 
+                                class="subtab-button py-2 px-3 border-b-2 font-medium text-sm text-slate-500 hover:text-slate-700 border-transparent"
+                                onclick="switchMedicalSubTab('radiology')">
+                            📷 تصاویر رادیولوژی
+                        </button>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- محتوای تب نسخه‌ها -->
+            <div id="prescriptions-content" class="subtab-content active">
+                <!-- نسخه فعال -->
+                <div class="mb-8">
+                    <h4 class="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+                        نسخه فعال
+                    </h4>
+                    
+                    <div class="bg-gradient-to-r from-emerald-50 to-green-50 border border-emerald-200 rounded-xl p-5">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <div class="text-sm font-bold text-slate-900 mb-1">نسخه درمان عفونت دندان</div>
+                                <div class="text-[12px] text-slate-600">کد نسخه: RX-2024-001</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm font-semibold text-emerald-700">فعال</div>
+                                <div class="text-[12px] text-slate-500">تا: ۱۴۰۲/۱۲/۲۵</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="text-sm text-slate-600 mb-2">💊 داروها:</div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span>آموکسی‌سیلین ۵۰۰ میلی‌گرم</span>
+                                    <span class="font-semibold">هر ۸ ساعت × ۷ روز</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span>ایبوپروفن ۴۰۰ میلی‌گرم</span>
+                                    <span class="font-semibold">هر ۶ ساعت در صورت درد</span>
+                                </div>
+                                <div class="flex items-center justify-between text-sm">
+                                    <span>دهانشویه کلرهگزیدین ۰.۲%</span>
+                                    <span class="font-semibold">روزی ۲ بار × ۱۰ روز</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-sm text-slate-600 mb-3">
+                            <div class="mb-1">📝 دستورات پزشک:</div>
+                            <div class="text-[12px] bg-white/50 p-3 rounded-lg">
+                                تا ۲۴ ساعت اول از جویدن با سمت چپ دهان خودداری کنید. در صورت تب یا تورم زیاد، فورا مراجعه کنید.
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-sm">
+                            <div class="text-slate-600">
+                                پزشک: <span class="font-semibold text-slate-900">دکتر رضایی</span>
+                            </div>
+                            <div class="text-slate-600">
+                                تاریخ تجویز: <span class="font-semibold text-slate-900">۱۴۰۲/۱۲/۱۰</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نسخه‌های گذشته -->
+                <div>
+                    <h4 class="text-sm font-semibold text-slate-900 mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-slate-300 rounded-full"></span>
+                        نسخه‌های گذشته
+                    </h4>
+                    
+                    <div class="space-y-4">
+                        <!-- نسخه ۱ -->
+                        <div class="border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition-all">
+                            <div class="flex items-start justify-between mb-3">
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900 mb-1">نسخه پس از جرم‌گیری</div>
+                                    <div class="text-[12px] text-slate-500">کد: RX-2023-045</div>
+                                </div>
+                                <span class="text-xs px-2 py-1 rounded-full bg-slate-100 text-slate-700">
+                                    اتمام یافته
+                                </span>
+                            </div>
+                            
+                            <div class="text-sm text-slate-600 mb-3">
+                                داروها: دهانشویه کلرهگزیدین، مسکن در صورت نیاز
+                            </div>
+                            
+                            <div class="flex items-center justify-between text-sm">
+                                <div class="text-slate-500">دکتر صالحی</div>
+                                <div class="text-slate-500">۱۴۰۲/۱۰/۱۵</div>
+                            </div>
+                        </div>
+
+                        <!-- نسخه ۲ -->
+                        <div class="border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition-all">
+                            <div class="flex items-start justify-between mb-3">
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900 mb-1">نسخه کشیدن دندان</div>
+                                    <div class="text-[12px] text-slate-500">کد: RX-2023-032</div>
+                                </div>
+                                <span class="text-xs px-2 py-1 rounded-full bg-slate-100 text-slate-700">
+                                    اتمام یافته
+                                </span>
+                            </div>
+                            
+                            <div class="text-sm text-slate-600 mb-3">
+                                داروها: آموکسی‌سیلین، ایبوپروفن، دهانشویه
+                            </div>
+                            
+                            <div class="flex items-center justify-between text-sm">
+                                <div class="text-slate-500">دکتر محمدی</div>
+                                <div class="text-slate-500">۱۴۰۲/۰۹/۰۵</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محتوای تب اطلاعات فردی -->
+            <div id="personal-info-content" class="subtab-content hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- اطلاعات اصلی -->
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-900 mb-4">👤 اطلاعات شخصی</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <span class="text-sm text-slate-600">نام و نام خانوادگی</span>
+                                    <span class="text-sm font-semibold text-slate-900">علی موسوی</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <span class="text-sm text-slate-600">کد ملی</span>
+                                    <span class="text-sm font-semibold text-slate-900">0012345678</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <span class="text-sm text-slate-600">تاریخ تولد</span>
+                                    <span class="text-sm font-semibold text-slate-900">۱۳۷۵/۰۵/۲۰</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <span class="text-sm text-slate-600">گروه خونی</span>
+                                    <span class="text-sm font-semibold text-slate-900">O+</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-900 mb-4">📞 اطلاعات تماس</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <span class="text-sm text-slate-600">شماره تماس</span>
+                                    <span class="text-sm font-semibold text-slate-900">09123456789</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <span class="text-sm text-slate-600">ایمیل</span>
+                                    <span class="text-sm font-semibold text-slate-900">ali.mousavi@email.com</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <span class="text-sm text-slate-600">آدرس</span>
+                                    <span class="text-sm font-semibold text-slate-900">تهران، خیابان ولیعصر</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- اطلاعات بیمه و پزشک -->
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-900 mb-4">🏥 اطلاعات پزشکی</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <span class="text-sm text-slate-600">قد</span>
+                                    <span class="text-sm font-semibold text-slate-900">۱۷۸ سانتی‌متر</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <span class="text-sm text-slate-600">وزن</span>
+                                    <span class="text-sm font-semibold text-slate-900">۷۵ کیلوگرم</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <span class="text-sm text-slate-600">فشار خون</span>
+                                    <span class="text-sm font-semibold text-slate-900">۱۲/۸ نرمال</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <span class="text-sm text-slate-600">پزشک معالج</span>
+                                    <span class="text-sm font-semibold text-slate-900">دکتر رضایی</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-900 mb-4">📄 اطلاعات بیمه</h4>
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div>
+                                        <div class="text-sm font-bold text-slate-900">بیمه تامین اجتماعی</div>
+                                        <div class="text-[12px] text-slate-600">شماره بیمه: 123456789012</div>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-lg bg-white flex items-center justify-center">
+                                        🏛️
+                                    </div>
+                                </div>
+                                <div class="text-sm text-slate-600">
+                                    <div class="mb-1">پوشش: ۷۰٪ خدمات درمانی</div>
+                                    <div class="text-[12px] text-slate-500">اعتبار تا: ۱۴۰۳/۱۲/۲۹</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="editPersonalInfo()" 
+                                class="w-full py-3 border border-slate-200 rounded-xl hover:bg-slate-50 text-sm font-medium">
+                            ✏️ ویرایش اطلاعات
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محتوای تب سوابق درمانی -->
+            <div id="treatment-history-content" class="subtab-content hidden">
+                <!-- آمار کلی -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-slate-50 rounded-xl p-4 text-center">
+                        <div class="text-2xl font-bold text-slate-900">۱۲</div>
+                        <div class="text-[12px] text-slate-600">تعداد مراجعات</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 text-center">
+                        <div class="text-2xl font-bold text-slate-900">۸</div>
+                        <div class="text-[12px] text-slate-600">خدمات دریافتی</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 text-center">
+                        <div class="text-2xl font-bold text-slate-900">۳</div>
+                        <div class="text-[12px] text-slate-600">جراحی انجام شده</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 text-center">
+                        <div class="text-2xl font-bold text-slate-900">۱۴</div>
+                        <div class="text-[12px] text-slate-600">نسخه تجویز شده</div>
+                    </div>
+                </div>
+
+                <!-- جدول سوابق -->
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-slate-200">
+                                <th class="text-right py-3 px-4 text-sm font-semibold text-slate-600">تاریخ</th>
+                                <th class="text-right py-3 px-4 text-sm font-semibold text-slate-600">خدمت</th>
+                                <th class="text-right py-3 px-4 text-sm font-semibold text-slate-600">پزشک</th>
+                                <th class="text-right py-3 px-4 text-sm font-semibold text-slate-600">تشخیص</th>
+                                <th class="text-right py-3 px-4 text-sm font-semibold text-slate-600">وضعیت</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 text-sm">۱۴۰۲/۱۲/۱۰</td>
+                                <td class="py-3 px-4 text-sm font-medium text-slate-900">درمان عفونت</td>
+                                <td class="py-3 px-4 text-sm">دکتر رضایی</td>
+                                <td class="py-3 px-4 text-sm">آبسه دندان شماره ۷</td>
+                                <td class="py-3 px-4 text-sm">
+                                    <span class="px-2 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700">انجام شده</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 text-sm">۱۴۰۲/۱۱/۲۰</td>
+                                <td class="py-3 px-4 text-sm font-medium text-slate-900">جرم‌گیری</td>
+                                <td class="py-3 px-4 text-sm">دکتر صالحی</td>
+                                <td class="py-3 px-4 text-sm">جرم زیر لثه‌ای</td>
+                                <td class="py-3 px-4 text-sm">
+                                    <span class="px-2 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700">انجام شده</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 text-sm">۱۴۰۲/۱۰/۱۵</td>
+                                <td class="py-3 px-4 text-sm font-medium text-slate-900">کشیدن دندان</td>
+                                <td class="py-3 px-4 text-sm">دکتر محمدی</td>
+                                <td class="py-3 px-4 text-sm">دندان عقل نهفته</td>
+                                <td class="py-3 px-4 text-sm">
+                                    <span class="px-2 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700">انجام شده</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-4 text-sm">۱۴۰۲/۰۹/۰۵</td>
+                                <td class="py-3 px-4 text-sm font-medium text-slate-900">پر کردن دندان</td>
+                                <td class="py-3 px-4 text-sm">دکتر رضایی</td>
+                                <td class="py-3 px-4 text-sm">پوسیدگی دندان شماره ۶</td>
+                                <td class="py-3 px-4 text-sm">
+                                    <span class="px-2 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700">انجام شده</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- پیوست‌ها -->
+                <div class="mt-8">
+                    <h4 class="text-sm font-semibold text-slate-900 mb-4">📎 پیوست‌ها و مدارک</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition-all">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                                    📄
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">گزارش آزمایش خون</div>
+                                    <div class="text-[12px] text-slate-500">۱۴۰۲/۱۲/۰۵</div>
+                                </div>
+                            </div>
+                            <button class="text-xs px-3 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50">
+                                دانلود فایل
+                            </button>
+                        </div>
+                        
+                        <div class="border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition-all">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+                                    📷
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">عکس OPG</div>
+                                    <div class="text-[12px] text-slate-500">۱۴۰۲/۱۱/۱۰</div>
+                                </div>
+                            </div>
+                            <button class="text-xs px-3 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50">
+                                دانلود فایل
+                            </button>
+                        </div>
+                        
+                        <div class="border border-slate-200 rounded-xl p-4 hover:border-slate-300 transition-all">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                    💳
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">کارت بیمه</div>
+                                    <div class="text-[12px] text-slate-500">۱۴۰۲/۰۱/۱۵</div>
+                                </div>
+                            </div>
+                            <button class="text-xs px-3 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50">
+                                دانلود فایل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محتوای تب حساسیت‌ها -->
+            <div id="allergies-content" class="subtab-content hidden">
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-sm font-semibold text-slate-900">⚠️ حساسیت‌ها و محدودیت‌ها</h4>
+                        <button onclick="addNewAllergy()" 
+                                class="text-xs px-3 py-1.5 bg-slate-900 text-white rounded-lg hover:bg-slate-800">
+                            + افزودن حساسیت جدید
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- حساسیت ۱ -->
+                        <div class="border border-rose-200 rounded-xl p-4 bg-rose-50/50">
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">پنی‌سیلین</div>
+                                    <div class="text-[12px] text-rose-600">واکنش شدید</div>
+                                </div>
+                                <span class="px-2 py-1 text-xs rounded-full bg-rose-100 text-rose-700">
+                                    خطرناک
+                                </span>
+                            </div>
+                            <div class="text-sm text-slate-600 mb-3">
+                                واکنش: کهیر، تنگی نفس. از سال ۱۳۹۵ تشخیص داده شده است.
+                            </div>
+                            <div class="text-[12px] text-slate-500">
+                                ثبت شده توسط: دکتر رضایی | تاریخ: ۱۴۰۰/۰۵/۱۰
+                            </div>
+                        </div>
+                        
+                        <!-- حساسیت ۲ -->
+                        <div class="border border-amber-200 rounded-xl p-4 bg-amber-50/50">
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">ایبوپروفن</div>
+                                    <div class="text-[12px] text-amber-600">واکنش متوسط</div>
+                                </div>
+                                <span class="px-2 py-1 text-xs rounded-full bg-amber-100 text-amber-700">
+                                    احتیاط
+                                </span>
+                            </div>
+                            <div class="text-sm text-slate-600 mb-3">
+                                واکنش: ناراحتی معده. در دوزهای بالا اجتناب شود.
+                            </div>
+                            <div class="text-[12px] text-slate-500">
+                                ثبت شده توسط: دکتر صالحی | تاریخ: ۱۴۰۱/۰۸/۱۵
+                            </div>
+                        </div>
+                        
+                        <!-- حساسیت ۳ -->
+                        <div class="border border-blue-200 rounded-xl p-4 bg-blue-50/50">
+                            <div class="flex items-start justify-between mb-2">
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">لیدوکائین</div>
+                                    <div class="text-[12px] text-blue-600">واکنش خفیف</div>
+                                </div>
+                                <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-700">
+                                    ملاحظات
+                                </span>
+                            </div>
+                            <div class="text-sm text-slate-600 mb-3">
+                                واکنش: تورم موضعی. جایگزین: آرتیکائین.
+                            </div>
+                            <div class="text-[12px] text-slate-500">
+                                ثبت شده توسط: دکتر محمدی | تاریخ: ۱۴۰۲/۰۳/۲۲
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- اطلاعات عمومی سلامت -->
+                <div>
+                    <h4 class="text-sm font-semibold text-slate-900 mb-4">💊 اطلاعات عمومی سلامت</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <div class="text-sm text-slate-600 mb-2">داروهای مصرفی همیشگی</div>
+                            <div class="space-y-2">
+                                <div class="text-sm text-slate-900">- متفورمین ۵۰۰mg (روزی یکبار)</div>
+                                <div class="text-sm text-slate-900">- آتورواستاتین ۲۰mg (شب‌ها)</div>
+                                <div class="text-sm text-slate-900">- آسپرین ۸۰mg (صبح‌ها)</div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-slate-600 mb-2">بیماری‌های مزمن</div>
+                            <div class="space-y-2">
+                                <div class="text-sm text-slate-900">- دیابت نوع ۲ (کنترل شده)</div>
+                                <div class="text-sm text-slate-900">- فشار خون بالا</div>
+                                <div class="text-sm text-slate-900">- کبد چرب درجه ۱</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محتوای تب تصاویر رادیولوژی -->
+            <div id="radiology-content" class="subtab-content hidden">
+                <div class="mb-6">
+                    <h4 class="text-sm font-semibold text-slate-900 mb-4">📷 آرشیو تصاویر رادیولوژی</h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- تصویر ۱ -->
+                        <div class="border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-all">
+                            <div class="p-4 bg-slate-50 border-b border-slate-200">
+                                <div class="text-sm font-semibold text-slate-900 mb-1">OPG کامل</div>
+                                <div class="text-[12px] text-slate-500">۱۴۰۲/۱۱/۱۰</div>
+                            </div>
+                            <div class="p-4 flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 min-h-[180px]">
+                                <div class="text-center">
+                                    <div class="text-4xl mb-2">🦷</div>
+                                    <div class="text-sm text-slate-600">OPG-Full-2023-0110.jpg</div>
+                                </div>
+                            </div>
+                            <div class="p-4 border-t border-slate-200">
+                                <button onclick="viewImage('opg-full')" 
+                                        class="w-full py-2 text-sm border border-slate-200 rounded-lg hover:bg-slate-50">
+                                    مشاهده تصویر
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- تصویر ۲ -->
+                        <div class="border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-all">
+                            <div class="p-4 bg-slate-50 border-b border-slate-200">
+                                <div class="text-sm font-semibold text-slate-900 mb-1">پری‌اپیکال دندان ۷</div>
+                                <div class="text-[12px] text-slate-500">۱۴۰۲/۱۲/۱۰</div>
+                            </div>
+                            <div class="p-4 flex items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100 min-h-[180px]">
+                                <div class="text-center">
+                                    <div class="text-4xl mb-2">📸</div>
+                                    <div class="text-sm text-slate-600">PA-Tooth7-2023-1210.jpg</div>
+                                </div>
+                            </div>
+                            <div class="p-4 border-t border-slate-200">
+                                <button onclick="viewImage('pa-tooth7')" 
+                                        class="w-full py-2 text-sm border border-slate-200 rounded-lg hover:bg-slate-50">
+                                    مشاهده تصویر
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- تصویر ۳ -->
+                        <div class="border border-slate-200 rounded-xl overflow-hidden hover:shadow-md transition-all">
+                            <div class="p-4 bg-slate-50 border-b border-slate-200">
+                                <div class="text-sm font-semibold text-slate-900 mb-1">سی‌تی اسکن فک</div>
+                                <div class="text-[12px] text-slate-500">۱۴۰۲/۰۹/۱۵</div>
+                            </div>
+                            <div class="p-4 flex items-center justify-center bg-gradient-to-br from-emerald-50 to-emerald-100 min-h-[180px]">
+                                <div class="text-center">
+                                    <div class="text-4xl mb-2">🧬</div>
+                                    <div class="text-sm text-slate-600">CT-Jaw-2023-0915.zip</div>
+                                </div>
+                            </div>
+                            <div class="p-4 border-t border-slate-200">
+                                <button onclick="viewImage('ct-jaw')" 
+                                        class="w-full py-2 text-sm border border-slate-200 rounded-lg hover:bg-slate-50">
+                                    دانلود فایل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- آپلود جدید -->
+                <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-slate-400 transition-colors">
+                    <div class="text-3xl mb-4">📤</div>
+                    <h5 class="text-sm font-semibold text-slate-900 mb-2">آپلود تصویر جدید</h5>
+                    <p class="text-sm text-slate-600 mb-4">تصاویر رادیولوژی، نسخه یا مدارک پزشکی</p>
+                    <input type="file" id="medical-upload" class="hidden" accept=".jpg,.jpeg,.png,.pdf,.zip">
+                    <label for="medical-upload" 
+                           class="inline-block px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 cursor-pointer text-sm">
+                        انتخاب فایل
+                    </label>
+                    <div class="text-[12px] text-slate-500 mt-3">حداکثر حجم: ۱۰MB | فرمت‌های مجاز: JPG, PNG, PDF, ZIP</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- اسکریپت‌های مربوط به بیماران -->
+<script>
+// داده‌های نمونه
+let patientData = {
+    name: "علی موسوی",
+    id: "BN-001",
+    upcomingAppointments: 2,
+    pastAppointments: 8,
+    activePrescriptions: 1,
+    pendingPayments: 0,
+    pendingAmount: "0 تومان",
+    nextAppointment: "فردا",
+    lastAppointment: "۱ هفته پیش",
+    prescriptionExpiry: "۲ هفته دیگر"
+};
+
+let selectedService = null;
+let selectedDoctor = null;
+let selectedDate = null;
+let selectedTime = null;
+let appointmentStep = 1;
+
+// تابع تغییر تب اصلی
+function switchPatientTab(tabName) {
+    // غیرفعال کردن همه تب‌ها
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+        tab.classList.add('hidden');
+    });
+    
+    document.querySelectorAll('.tab-button').forEach(button => {
+        button.classList.remove('active', 'border-blue-600', 'text-blue-600');
+        button.classList.add('border-transparent', 'text-slate-500');
+    });
+    
+    // فعال کردن تب انتخاب شده
+    document.getElementById(`${tabName}-content`).classList.remove('hidden');
+    document.getElementById(`${tabName}-content`).classList.add('active');
+    
+    document.getElementById(`tab-${tabName}`).classList.add('active', 'border-blue-600', 'text-blue-600');
+    document.getElementById(`tab-${tabName}`).classList.remove('border-transparent', 'text-slate-500');
+    
+    // بارگذاری داده‌های مربوط به تب
+    switch(tabName) {
+        case 'my-appointments':
+            loadAppointments();
+            break;
+        case 'medical-records':
+            loadMedicalRecords();
+            break;
+    }
+}
+
+// تابع تغییر تب فرعی پرونده پزشکی
+function switchMedicalSubTab(subTabName) {
+    // غیرفعال کردن همه تب‌های فرعی
+    document.querySelectorAll('.subtab-content').forEach(tab => {
+        tab.classList.remove('active');
+        tab.classList.add('hidden');
+    });
+    
+    document.querySelectorAll('.subtab-button').forEach(button => {
+        button.classList.remove('active', 'border-blue-600', 'text-blue-600');
+        button.classList.add('border-transparent', 'text-slate-500');
+    });
+    
+    // فعال کردن تب فرعی انتخاب شده
+    document.getElementById(`${subTabName}-content`).classList.remove('hidden');
+    document.getElementById(`${subTabName}-content`).classList.add('active');
+    
+    document.getElementById(`subtab-${subTabName}`).classList.add('active', 'border-blue-600', 'text-blue-600');
+    document.getElementById(`subtab-${subTabName}`).classList.remove('border-transparent', 'text-slate-500');
+}
+
+// تابع انتخاب خدمات
+function selectService(serviceId) {
+    const services = {
+        1: {
+            name: "جرم‌گیری کامل",
+            price: "800,000 تومان",
+            duration: "۴۵ دقیقه",
+            category: "پیشگیری"
+        },
+        2: {
+            name: "درمان ریشه (عصب‌کشی)",
+            price: "1,500,000 تومان",
+            duration: "۹۰ دقیقه",
+            category: "درمانی"
+        },
+        3: {
+            name: "کشیدن دندان عقل",
+            price: "750,000 تومان",
+            duration: "۲۰ دقیقه",
+            category: "جراحی"
+        },
+        4: {
+            name: "لمینت سرامیکی",
+            price: "3,500,000 تومان",
+            duration: "۶۰ دقیقه",
+            category: "زیبایی"
+        },
+        5: {
+            name: "فلورایدتراپی کودکان",
+            price: "300,000 تومان",
+            duration: "۲۰ دقیقه",
+            category: "کودکان"
+        },
+        6: {
+            name: "بلیچینگ (سفید کردن)",
+            price: "2,500,000 تومان",
+            duration: "۴۵ دقیقه",
+            category: "سفید کردن"
+        }
+    };
+    
+    selectedService = services[serviceId];
+    
+    // نمایش کارت خدمات انتخاب شده
+    document.getElementById('selected-service-card').classList.remove('hidden');
+    document.getElementById('selected-service-name').textContent = selectedService.name;
+    document.getElementById('selected-service-price').textContent = selectedService.price;
+    document.getElementById('selected-service-duration').textContent = selectedService.duration;
+    document.getElementById('selected-service-category').textContent = selectedService.category;
+    
+    // تغییر تب به رزرو نوبت
+    switchPatientTab('book-appointment');
+    
+    // تنظیم خدمات در فرم رزرو
+    document.getElementById('appointment-service').value = serviceId;
+}
+
+// تابع رزرو خدمت انتخاب شده
+function bookSelectedService() {
+    switchPatientTab('book-appointment');
+}
+
+// توابع مراحل رزرو نوبت
+function nextStep(step) {
+    // اعتبارسنجی مرحله قبل
+    if (step === 2 && !document.getElementById('appointment-service').value) {
+        alert('لطفا نوع خدمت را انتخاب کنید');
+        return;
+    }
+    
+    if (step === 3 && !selectedDoctor) {
+        alert('لطفا پزشک را انتخاب کنید');
+        return;
+    }
+    
+    if (step === 4 && (!selectedDate || !selectedTime)) {
+        alert('لطفا تاریخ و ساعت مراجعه را انتخاب کنید');
+        return;
+    }
+    
+    // مخفی کردن همه مراحل
+    for (let i = 1; i <= 4; i++) {
+        document.getElementById(`step${i}`).classList.add('hidden');
+    }
+    
+    // نمایش مرحله جدید
+    document.getElementById(`step${step}`).classList.remove('hidden');
+    appointmentStep = step;
+    
+    // بروزرسانی خلاصه در مرحله ۴
+    if (step === 4) {
+        updateAppointmentSummary();
+    }
+}
+
+function prevStep(step) {
+    nextStep(step);
+}
+
+// تابع انتخاب پزشک
+document.querySelectorAll('.doctor-card').forEach(card => {
+    card.addEventListener('click', function() {
+        document.querySelectorAll('.doctor-card').forEach(c => {
+            c.classList.remove('border-blue-500', 'bg-blue-50');
+        });
+        
+        this.classList.add('border-blue-500', 'bg-blue-50');
+        selectedDoctor = this.querySelector('.font-semibold').textContent;
+    });
+});
+
+// توابع تقویم
+function prevMonth() {
+    // پیاده‌سازی تغییر ماه
+    console.log('ماه قبل');
+}
+
+function nextMonth() {
+    // پیاده‌سازی تغییر ماه
+    console.log('ماه بعد');
+}
+
+// تابع انتخاب تاریخ
+function selectDate(day) {
+    // پیاده‌سازی انتخاب تاریخ
+    selectedDate = day;
+    console.log('تاریخ انتخاب شده:', day);
+}
+
+// تابع انتخاب زمان
+document.querySelectorAll('.time-slot').forEach(slot => {
+    slot.addEventListener('click', function() {
+        document.querySelectorAll('.time-slot').forEach(s => {
+            s.classList.remove('bg-blue-600', 'text-white');
+            s.classList.add('border-slate-200', 'text-slate-900');
+        });
+        
+        this.classList.remove('border-slate-200', 'text-slate-900');
+        this.classList.add('bg-blue-600', 'text-white');
+        selectedTime = this.textContent;
+    });
+});
+
+// تابع بروزرسانی خلاصه نوبت
+function updateAppointmentSummary() {
+    const serviceSelect = document.getElementById('appointment-service');
+    const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+    
+    document.getElementById('summary-service').textContent = selectedOption.text;
+    document.getElementById('summary-doctor').textContent = selectedDoctor || 'انتخاب نشده';
+    document.getElementById('summary-date').textContent = selectedDate || 'انتخاب نشده';
+    document.getElementById('summary-time').textContent = selectedTime || 'انتخاب نشده';
+    
+    // تعیین مدت زمان بر اساس خدمت
+    const serviceDurations = {
+        '1': '۴۵ دقیقه',
+        '2': '۹۰ دقیقه',
+        '3': '۲۰ دقیقه',
+        '4': '۶۰ دقیقه',
+        '5': '۲۰ دقیقه',
+        '6': '۴۵ دقیقه',
+        '7': '۳۰ دقیقه',
+        '8': '۱۲۰ دقیقه'
+    };
+    
+    document.getElementById('summary-duration').textContent = serviceDurations[serviceSelect.value] || '۳۰ دقیقه';
+    
+    // تعیین قیمت بر اساس خدمت
+    const servicePrices = {
+        '1': '800,000 تومان',
+        '2': '1,500,000 تومان',
+        '3': '750,000 تومان',
+        '4': '3,500,000 تومان',
+        '5': '300,000 تومان',
+        '6': '2,500,000 تومان',
+        '7': '400,000 تومان',
+        '8': '5,000,000 تومان'
+    };
+    
+    document.getElementById('summary-price').textContent = servicePrices[serviceSelect.value] || '500,000 تومان';
+}
+
+// تابع تأیید نهایی نوبت
+function confirmAppointment() {
+    const service = document.getElementById('summary-service').textContent;
+    const doctor = document.getElementById('summary-doctor').textContent;
+    const date = document.getElementById('summary-date').textContent;
+    const time = document.getElementById('summary-time').textContent;
+    
+    // نمایش پیام موفقیت
+    alert(`✅ نوبت شما با موفقیت ثبت شد!\n\nخدمت: ${service}\nپزشک: ${doctor}\nتاریخ: ${date}\nساعت: ${time}\n\nکد پیگیری: AP-${Date.now().toString().slice(-6)}`);
+    
+    // بازنشانی فرم
+    resetAppointmentForm();
+    
+    // تغییر به تب نوبت‌های من
+    switchPatientTab('my-appointments');
+}
+
+// تابع بازنشانی فرم رزرو
+function resetAppointmentForm() {
+    selectedService = null;
+    selectedDoctor = null;
+    selectedDate = null;
+    selectedTime = null;
+    appointmentStep = 1;
+    
+    document.getElementById('appointment-service').value = '';
+    document.getElementById('appointment-notes').value = '';
+    document.getElementById('final-notes').value = '';
+    
+    document.querySelectorAll('.doctor-card').forEach(c => {
+        c.classList.remove('border-blue-500', 'bg-blue-50');
+    });
+    
+    document.querySelectorAll('.time-slot').forEach(s => {
+        s.classList.remove('bg-blue-600', 'text-white');
+        s.classList.add('border-slate-200', 'text-slate-900');
+    });
+    
+    document.getElementById('step1').classList.remove('hidden');
+    for (let i = 2; i <= 4; i++) {
+        document.getElementById(`step${i}`).classList.add('hidden');
+    }
+}
+
+// تابع بارگذاری نوبت‌ها
+function loadAppointments() {
+    const appointments = [
+        {
+            id: "AP-001",
+            service: "جرم‌گیری کامل",
+            doctor: "دکتر صالحی",
+            date: "۱۴۰۲/۱۲/۲۰",
+            time: "۱۰:۳۰",
+            status: "آینده",
+            color: "blue"
+        },
+        {
+            id: "AP-002",
+            service: "معاینه دوره‌ای",
+            doctor: "دکتر رضایی",
+            date: "۱۴۰۲/۱۲/۲۵",
+            time: "۱۴:۰۰",
+            status: "آینده",
+            color: "blue"
+        },
+        {
+            id: "AP-003",
+            service: "درمان عفونت",
+            doctor: "دکتر رضایی",
+            date: "۱۴۰۲/۱۲/۱۰",
+            time: "۰۹:۰۰",
+            status: "انجام شده",
+            color: "emerald"
+        },
+        {
+            id: "AP-004",
+            service: "کشیدن دندان عقل",
+            doctor: "دکتر محمدی",
+            date: "۱۴۰۲/۱۰/۱۵",
+            time: "۱۱:۳۰",
+            status: "انجام شده",
+            color: "emerald"
+        }
+    ];
+    
+    const container = document.getElementById('appointments-list');
+    container.innerHTML = '';
+    
+    appointments.forEach(app => {
+        const colors = {
+            blue: { bg: 'bg-blue-100', text: 'text-blue-700' },
+            emerald: { bg: 'bg-emerald-100', text: 'text-emerald-700' },
+            amber: { bg: 'bg-amber-100', text: 'text-amber-700' },
+            rose: { bg: 'bg-rose-100', text: 'text-rose-700' }
+        };
+        
+        const color = colors[app.color] || colors.blue;
+        
+        const html = `
+            <div class="border border-slate-200 rounded-xl p-4 hover:shadow-sm transition-all">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <div class="text-sm font-semibold text-slate-900">${app.service}</div>
+                        <div class="text-[12px] text-slate-500">${app.doctor}</div>
+                    </div>
+                    <span class="px-2 py-1 text-xs rounded-full ${color.bg} ${color.text}">
+                        ${app.status}
+                    </span>
+                </div>
+                <div class="flex items-center justify-between text-sm">
+                    <div class="flex items-center gap-4">
+                        <span class="text-slate-600">
+                            📅 ${app.date}
+                        </span>
+                        <span class="text-slate-600">
+                            ⏰ ${app.time}
+                        </span>
+                        <span class="text-slate-600">
+                            🆔 ${app.id}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="viewAppointment('${app.id}')" 
+                                class="text-xs px-3 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50">
+                            مشاهده
+                        </button>
+                        ${app.status === 'آینده' ? `
+                        <button onclick="cancelAppointment('${app.id}')" 
+                                class="text-xs px-3 py-1.5 border border-rose-200 text-rose-600 rounded-lg hover:bg-rose-50">
+                            لغو نوبت
+                        </button>` : ''}
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        container.innerHTML += html;
+    });
+}
+
+// تابع مشاهده جزییات نوبت
+function viewAppointment(appointmentId) {
+    alert(`مشاهده جزییات نوبت ${appointmentId}`);
+}
+
+// تابع لغو نوبت
+function cancelAppointment(appointmentId) {
+    if (confirm(`آیا از لغو نوبت ${appointmentId} اطمینان دارید؟`)) {
+        alert(`نوبت ${appointmentId} با موفقیت لغو شد.`);
+        loadAppointments();
+    }
+}
+
+// تابع بارگذاری اطلاعات پرونده پزشکی
+function loadMedicalRecords() {
+    // بارگذاری اطلاعات از سرور
+    console.log('بارگذاری اطلاعات پرونده پزشکی');
+}
+
+// تابع دانلود گزارش پزشکی
+function downloadMedicalReport() {
+    alert('گزارش پزشکی شما در حال دانلود است...');
+    // پیاده‌سازی دانلود فایل
+}
+
+// تابع ویرایش اطلاعات شخصی
+function editPersonalInfo() {
+    alert('ویرایش اطلاعات شخصی');
+    // پیاده‌سازی فرم ویرایش
+}
+
+// تابع افزودن حساسیت جدید
+function addNewAllergy() {
+    alert('افزودن حساسیت جدید');
+    // پیاده‌سازی فرم افزودن حساسیت
+}
+
+// تابع مشاهده تصویر
+function viewImage(imageId) {
+    alert(`مشاهده تصویر ${imageId}`);
+    // پیاده‌سازی نمایش تصویر
+}
+
+// مقداردهی اولیه هنگام بارگذاری صفحه
+document.addEventListener('DOMContentLoaded', function() {
+    // به‌روزرسانی اطلاعات بیمار
+    document.getElementById('patient-name').textContent = patientData.name;
+    document.getElementById('patient-id').textContent = `کد بیمار: ${patientData.id}`;
+    document.getElementById('upcoming-appointments').textContent = patientData.upcomingAppointments;
+    document.getElementById('past-appointments').textContent = patientData.pastAppointments;
+    document.getElementById('active-prescriptions').textContent = patientData.activePrescriptions;
+    document.getElementById('pending-payments').textContent = patientData.pendingPayments;
+    document.getElementById('pending-amount').textContent = patientData.pendingAmount;
+    document.getElementById('next-appointment').textContent = patientData.nextAppointment;
+    document.getElementById('last-appointment').textContent = patientData.lastAppointment;
+    document.getElementById('prescription-expiry').textContent = patientData.prescriptionExpiry;
+    
+    // بارگذاری اولیه نوبت‌ها
+    loadAppointments();
+    
+    // تنظیم فیلتر نوبت‌ها
+    document.getElementById('appointment-filter').addEventListener('change', function() {
+        loadAppointments();
+    });
+    
+    // تنظیم فیلتر خدمات
+    document.getElementById('service-category').addEventListener('change', function() {
+        // پیاده‌سازی فیلتر خدمات
+        console.log('فیلتر خدمات:', this.value);
+    });
+});
+</script>
+<!-- بخش تنظیمات بیمار -->
+<div id="settings-content" class="tab-content hidden">
+    <!-- کارت تنظیمات کاربری -->
+    <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+        <!-- هدر -->
+        <div class="p-5 border-b border-slate-200">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">⚙️ تنظیمات کاربری</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">تنظیمات حساب کاربری و اعلان‌ها</p>
+                </div>
+                <button onclick="saveSettings()" 
+                        class="px-4 py-2 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 text-sm font-medium">
+                    ذخیره تغییرات
+                </button>
+            </div>
+        </div>
+
+        <!-- محتوای تنظیمات -->
+        <div class="p-5">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- ستون سمت راست: اطلاعات حساب -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- اطلاعات شخصی -->
+                    <div class="border border-slate-200 rounded-xl p-5">
+                        <h4 class="text-sm font-semibold text-slate-900 mb-4">👤 اطلاعات شخصی</h4>
+                        
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm text-slate-600 mb-2">نام</label>
+                                    <input type="text" 
+                                           id="settings-first-name"
+                                           value="علی"
+                                           class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-slate-600 mb-2">نام خانوادگی</label>
+                                    <input type="text" 
+                                           id="settings-last-name"
+                                           value="موسوی"
+                                           class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm text-slate-600 mb-2">کد ملی</label>
+                                    <input type="text" 
+                                           id="settings-national-id"
+                                           value="0012345678"
+                                           class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-slate-600 mb-2">تاریخ تولد</label>
+                                    <input type="text" 
+                                           id="settings-birthdate"
+                                           value="۱۳۷۵/۰۵/۲۰"
+                                           class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- اطلاعات تماس -->
+                    <div class="border border-slate-200 rounded-xl p-5">
+                        <h4 class="text-sm font-semibold text-slate-900 mb-4">📞 اطلاعات تماس</h4>
+                        
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm text-slate-600 mb-2">شماره موبایل</label>
+                                    <input type="tel" 
+                                           id="settings-phone"
+                                           value="09123456789"
+                                           class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-slate-600 mb-2">ایمیل</label>
+                                    <input type="email" 
+                                           id="settings-email"
+                                           value="ali.mousavi@email.com"
+                                           class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-2">آدرس</label>
+                                <textarea id="settings-address" 
+                                          rows="2"
+                                          class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">تهران، خیابان ولیعصر، پلاک ۱۲۳</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تنظیمات اعلان‌ها -->
+                    <div class="border border-slate-200 rounded-xl p-5">
+                        <h4 class="text-sm font-semibold text-slate-900 mb-4">🔔 تنظیمات اعلان‌ها</h4>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-sm text-slate-900 font-medium">اعلان‌های نوبت</div>
+                                    <div class="text-[12px] text-slate-500">یادآوری نوبت‌های آینده</div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="notif-appointments" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-sm text-slate-900 font-medium">اعلان پیامکی</div>
+                                    <div class="text-[12px] text-slate-500">ارسال SMS برای یادآوری</div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="notif-sms" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-sm text-slate-900 font-medium">اعلان ایمیلی</div>
+                                    <div class="text-[12px] text-slate-500">ارسال ایمیل برای اطلاع‌رسانی</div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="notif-email" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                                </label>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-sm text-slate-900 font-medium">اعلان‌های تبلیغاتی</div>
+                                    <div class="text-[12px] text-slate-500">تخفیف‌ها و پیشنهادات ویژه</div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="notif-promo" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ستون سمت چپ: تنظیمات امنیتی و سایر -->
+                <div class="space-y-8">
+                    <!-- عکس پروفایل -->
+                    <div class="border border-slate-200 rounded-xl p-5 text-center">
+                        <h4 class="text-sm font-semibold text-slate-900 mb-4">🖼️ عکس پروفایل</h4>
+                        
+                        <div class="relative inline-block mb-4">
+                            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white flex items-center justify-center text-2xl mx-auto">
+                                👤
+                            </div>
+                            <button onclick="changeProfilePicture()"
+                                    class="absolute bottom-0 right-0 w-8 h-8 bg-slate-900 text-white rounded-full flex items-center justify-center text-sm hover:bg-slate-800">
+                                ✏️
+                            </button>
+                        </div>
+                        
+                        <p class="text-sm text-slate-600 mb-4">علی موسوی</p>
+                        
+                        <input type="file" id="profile-picture" class="hidden" accept="image/*">
+                        <label for="profile-picture" 
+                               class="inline-block px-4 py-2 border border-slate-200 rounded-xl hover:bg-slate-50 text-sm cursor-pointer">
+                            تغییر عکس
+                        </label>
+                    </div>
+
+                    <!-- تغییر رمز عبور -->
+                    <div class="border border-slate-200 rounded-xl p-5">
+                        <h4 class="text-sm font-semibold text-slate-900 mb-4">🔒 تغییر رمز عبور</h4>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-2">رمز عبور فعلی</label>
+                                <input type="password" 
+                                       id="current-password"
+                                       class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-2">رمز عبور جدید</label>
+                                <input type="password" 
+                                       id="new-password"
+                                       class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-2">تکرار رمز عبور جدید</label>
+                                <input type="password" 
+                                       id="confirm-password"
+                                       class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
+                            </div>
+                            
+                            <button onclick="changePassword()" 
+                                    class="w-full py-2.5 border border-slate-200 rounded-xl hover:bg-slate-50 text-sm font-medium">
+                                تغییر رمز عبور
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- اتصال حساب‌ها -->
+                    <div class="border border-slate-200 rounded-xl p-5">
+                        <h4 class="text-sm font-semibold text-slate-900 mb-4">🔗 اتصال حساب‌ها</h4>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">
+                                        G
+                                    </div>
+                                    <div>
+                                        <div class="text-sm text-slate-900">حساب Google</div>
+                                        <div class="text-[12px] text-slate-500">متصل شده</div>
+                                    </div>
+                                </div>
+                                <button class="text-xs px-3 py-1 text-rose-600 border border-rose-200 rounded-lg hover:bg-rose-50">
+                                    قطع اتصال
+                                </button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-sky-100 text-sky-600 rounded-lg flex items-center justify-center">
+                                        T
+                                    </div>
+                                    <div>
+                                        <div class="text-sm text-slate-900">حساب Telegram</div>
+                                        <div class="text-[12px] text-slate-500">اتصال</div>
+                                    </div>
+                                </div>
+                                <button class="text-xs px-3 py-1 text-emerald-600 border border-emerald-200 rounded-lg hover:bg-emerald-50">
+                                    اتصال
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تنظیمات خطرناک -->
+                    <div class="border border-rose-200 rounded-xl p-5 bg-rose-50/30">
+                        <h4 class="text-sm font-semibold text-rose-900 mb-4">⚠️ تنظیمات خطرناک</h4>
+                        
+                        <div class="space-y-3">
+                            <button onclick="deleteAccount()" 
+                                    class="w-full py-2.5 border border-rose-300 text-rose-600 rounded-xl hover:bg-rose-100 text-sm font-medium">
+                                حذف حساب کاربری
+                            </button>
+                            
+                            <button onclick="exportAllData()" 
+                                    class="w-full py-2.5 border border-slate-200 rounded-xl hover:bg-slate-50 text-sm font-medium">
+                                خروجی گرفتن از تمام اطلاعات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- مودال تغییر رمز عبور -->
+<div id="password-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-slate-900">🔒 تغییر رمز عبور</h3>
+            <button onclick="closeModal('password-modal')" class="text-slate-400 hover:text-slate-600">
+                ✕
+            </button>
+        </div>
+        
+        <div class="space-y-4 mb-6">
+            <div>
+                <label class="block text-sm text-slate-600 mb-2">رمز عبور فعلی</label>
+                <input type="password" 
+                       id="modal-current-password"
+                       class="w-full px-4 py-2.5 border border-slate-200 rounded-xl">
+            </div>
+            
+            <div>
+                <label class="block text-sm text-slate-600 mb-2">رمز عبور جدید</label>
+                <input type="password" 
+                       id="modal-new-password"
+                       class="w-full px-4 py-2.5 border border-slate-200 rounded-xl">
+            </div>
+            
+            <div>
+                <label class="block text-sm text-slate-600 mb-2">تکرار رمز عبور جدید</label>
+                <input type="password" 
+                       id="modal-confirm-password"
+                       class="w-full px-4 py-2.5 border border-slate-200 rounded-xl">
+            </div>
+        </div>
+        
+        <div class="flex gap-3">
+            <button onclick="closeModal('password-modal')" 
+                    class="flex-1 py-2.5 border border-slate-200 rounded-xl hover:bg-slate-50">
+                انصراف
+            </button>
+            <button onclick="submitPasswordChange()" 
+                    class="flex-1 py-2.5 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700">
+                تأیید تغییر
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- مودال حذف حساب -->
+<div id="delete-account-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4">
+        <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                ⚠️
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">حذف حساب کاربری</h3>
+            <p class="text-sm text-slate-600">
+                آیا از حذف حساب خود اطمینان دارید؟ این عمل غیرقابل بازگشت است و تمام اطلاعات شما حذف خواهد شد.
+            </p>
+        </div>
+        
+        <div class="space-y-4 mb-6">
+            <div>
+                <label class="block text-sm text-slate-600 mb-2">برای تأیید، عبارت "حذف حساب" را وارد کنید</label>
+                <input type="text" 
+                       id="delete-confirmation"
+                       placeholder="حذف حساب"
+                       class="w-full px-4 py-2.5 border border-slate-200 rounded-xl">
+            </div>
+            
+            <div class="flex items-start gap-2 text-sm text-slate-600">
+                <input type="checkbox" id="delete-understand" class="mt-1">
+                <label for="delete-understand">
+                    با حذف حساب، تمام اطلاعات پزشکی، نوبت‌ها و سوابق درمانی من نیز حذف می‌شود و این عمل غیرقابل بازگشت است.
+                </label>
+            </div>
+        </div>
+        
+        <div class="flex gap-3">
+            <button onclick="closeModal('delete-account-modal')" 
+                    class="flex-1 py-2.5 border border-slate-200 rounded-xl hover:bg-slate-50">
+                انصراف
+            </button>
+            <button onclick="confirmDeleteAccount()" 
+                    class="flex-1 py-2.5 bg-rose-600 text-white rounded-xl hover:bg-rose-700">
+                حذف حساب
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- مودال خروجی اطلاعات -->
+<div id="export-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-slate-900">📥 خروجی گرفتن اطلاعات</h3>
+            <button onclick="closeModal('export-modal')" class="text-slate-400 hover:text-slate-600">
+                ✕
+            </button>
+        </div>
+        
+        <div class="space-y-4 mb-6">
+            <p class="text-sm text-slate-600">
+                انتخاب کنید چه اطلاعاتی را می‌خواهید دریافت کنید:
+            </p>
+            
+            <div class="space-y-3">
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer">
+                    <input type="checkbox" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <div class="text-sm font-medium text-slate-900">اطلاعات شخصی</div>
+                        <div class="text-[12px] text-slate-500">نام، تماس، آدرس، بیمه</div>
+                    </div>
+                </label>
+                
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer">
+                    <input type="checkbox" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" checked>
+                    <div>
+                        <div class="text-sm font-medium text-slate-900">سوابق درمانی</div>
+                        <div class="text-[12px] text-slate-500">نوبت‌ها، تشخیص‌ها، خدمات</div>
+                    </div>
+                </label>
+                
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer">
+                    <input type="checkbox" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" checked>
+                    <div>
+                        <div class="text-sm font-medium text-slate-900">پرونده پزشکی</div>
+                        <div class="text-[12px] text-slate-500">نسخه‌ها، حساسیت‌ها، مدارک</div>
+                    </div>
+                </label>
+                
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer">
+                    <input type="checkbox" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <div class="text-sm font-medium text-slate-900">تصاویر رادیولوژی</div>
+                        <div class="text-[12px] text-slate-500">عکس‌ها و اسکن‌های دندان</div>
+                    </div>
+                </label>
+                
+                <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer">
+                    <input type="checkbox" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <div>
+                        <div class="text-sm font-medium text-slate-900">صورت‌حساب‌ها</div>
+                        <div class="text-[12px] text-slate-500">تراکنش‌ها و پرداخت‌ها</div>
+                    </div>
+                </label>
+            </div>
+            
+            <div>
+                <label class="block text-sm text-slate-600 mb-2">فرمت خروجی</label>
+                <select class="w-full px-4 py-2.5 border border-slate-200 rounded-xl">
+                    <option value="pdf">PDF (پیشنهادی)</option>
+                    <option value="json">JSON (داده خام)</option>
+                    <option value="csv">CSV (جدول)</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="flex gap-3">
+            <button onclick="closeModal('export-modal')" 
+                    class="flex-1 py-2.5 border border-slate-200 rounded-xl hover:bg-slate-50">
+                انصراف
+            </button>
+            <button onclick="generateExport()" 
+                    class="flex-1 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700">
+                ایجاد خروجی
+            </button>
+        </div>
+    </div>
+</div>
+</section>
+
+<script>
+// اضافه کردن تب تنظیمات به ناوبری اصلی
+document.addEventListener('DOMContentLoaded', function() {
+    // اضافه کردن تب تنظیمات
+    const tabContainer = document.querySelector('.flex.space-x-8.space-x-reverse');
+    const settingsTab = document.createElement('button');
+    settingsTab.id = 'tab-settings';
+    settingsTab.className = 'tab-button py-3 px-4 border-b-2 border-transparent font-medium text-sm text-slate-500 hover:text-slate-700 hover:border-slate-300';
+    settingsTab.setAttribute('onclick', 'switchPatientTab("settings")');
+    settingsTab.innerHTML = '⚙️ تنظیمات';
+    tabContainer.appendChild(settingsTab);
+    
+    // اضافه کردن محتوای تب تنظیمات به کانتینر اصلی
+    const tabContents = document.getElementById('patients-page');
+    const settingsContent = document.createElement('div');
+    settingsContent.id = 'settings-content';
+    settingsContent.className = 'tab-content hidden';
+    settingsContent.innerHTML = document.getElementById('settings-content').innerHTML;
+    tabContents.appendChild(settingsContent);
+});
+
+// تابع تغییر عکس پروفایل
+function changeProfilePicture() {
+    document.getElementById('profile-picture').click();
+}
+
+// مدیریت آپلود عکس پروفایل
+document.getElementById('profile-picture')?.addEventListener('change', function(e) {
+    if (e.target.files.length > 0) {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+        
+        reader.onload = function(event) {
+            // در اینجا می‌توانید عکس را به سرور آپلود کنید
+            alert('عکس پروفایل با موفقیت آپلود شد.');
+            // نمایش پیش‌نمایش عکس
+            console.log('عکس آپلود شد:', file.name);
+        };
+        
+        reader.readAsDataURL(file);
+    }
+});
+
+// تابع تغییر رمز عبور
+function changePassword() {
+    const currentPass = document.getElementById('current-password').value;
+    const newPass = document.getElementById('new-password').value;
+    const confirmPass = document.getElementById('confirm-password').value;
+    
+    if (!currentPass || !newPass || !confirmPass) {
+        alert('لطفا تمام فیلدها را پر کنید.');
+        return;
+    }
+    
+    if (newPass !== confirmPass) {
+        alert('رمز عبور جدید با تکرار آن مطابقت ندارد.');
+        return;
+    }
+    
+    if (newPass.length < 6) {
+        alert('رمز عبور جدید باید حداقل ۶ کاراکتر باشد.');
+        return;
+    }
+    
+    // شبیه‌سازی تغییر رمز عبور
+    alert('رمز عبور شما با موفقیت تغییر کرد.');
+    
+    // پاک کردن فیلدها
+    document.getElementById('current-password').value = '';
+    document.getElementById('new-password').value = '';
+    document.getElementById('confirm-password').value = '';
+}
+
+// تابع ذخیره تنظیمات
+function saveSettings() {
+    // جمع‌آوری داده‌ها
+    const settings = {
+        firstName: document.getElementById('settings-first-name').value,
+        lastName: document.getElementById('settings-last-name').value,
+        nationalId: document.getElementById('settings-national-id').value,
+        birthdate: document.getElementById('settings-birthdate').value,
+        phone: document.getElementById('settings-phone').value,
+        email: document.getElementById('settings-email').value,
+        address: document.getElementById('settings-address').value,
+        notifications: {
+            appointments: document.getElementById('notif-appointments').checked,
+            sms: document.getElementById('notif-sms').checked,
+            email: document.getElementById('notif-email').checked,
+            promo: document.getElementById('notif-promo').checked
+        }
+    };
+    
+    // شبیه‌سازی ذخیره در سرور
+    console.log('تنظیمات ذخیره شد:', settings);
+    
+    // نمایش پیام موفقیت
+    showNotification('تنظیمات با موفقیت ذخیره شد.', 'success');
+    
+    // به‌روزرسانی نام در بالای صفحه
+    document.getElementById('patient-name').textContent = `${settings.firstName} ${settings.lastName}`;
+}
+
+// تابع نمایش نوتیفیکیشن
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `fixed top-4 right-4 px-4 py-3 rounded-xl shadow-lg z-50 transform translate-x-full transition-transform duration-300 ${
+        type === 'success' ? 'bg-emerald-500 text-white' :
+        type === 'error' ? 'bg-rose-500 text-white' :
+        'bg-blue-500 text-white'
+    }`;
+    
+    notification.innerHTML = `
+        <div class="flex items-center gap-3">
+            <span>${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // نمایش نوتیفیکیشن
+    setTimeout(() => {
+        notification.classList.remove('translate-x-full');
+    }, 10);
+    
+    // مخفی کردن نوتیفیکیشن بعد از ۳ ثانیه
+    setTimeout(() => {
+        notification.classList.add('translate-x-full');
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 300);
+    }, 3000);
+}
+
+// تابع حذف حساب کاربری
+function deleteAccount() {
+    document.getElementById('delete-account-modal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+// تابع تأیید حذف حساب
+function confirmDeleteAccount() {
+    const confirmation = document.getElementById('delete-confirmation').value;
+    const understood = document.getElementById('delete-understand').checked;
+    
+    if (confirmation !== 'حذف حساب') {
+        alert('لطفا عبارت "حذف حساب" را به درستی وارد کنید.');
+        return;
+    }
+    
+    if (!understood) {
+        alert('لطفا تأیید کنید که پیامدهای حذف حساب را درک کرده‌اید.');
+        return;
+    }
+    
+    // شبیه‌سازی حذف حساب
+    alert('حساب شما در حال حذف شدن است...');
+    closeModal('delete-account-modal');
+    
+    // ریدایرکت به صفحه خروج
+    setTimeout(() => {
+        window.location.href = '/logout';
+    }, 2000);
+}
+
+// تابع خروجی گرفتن از اطلاعات
+function exportAllData() {
+    document.getElementById('export-modal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+// تابع ایجاد خروجی
+function generateExport() {
+    // شبیه‌سازی تولید خروجی
+    showNotification('در حال ایجاد فایل خروجی...', 'info');
+    
+    setTimeout(() => {
+        closeModal('export-modal');
+        showNotification('فایل خروجی آماده شد. لینک دانلود به ایمیل شما ارسال شد.', 'success');
+    }, 2000);
+}
+
+// توابع مدیریت مودال‌ها
+function closeModal(modalId) {
+    document.getElementById(modalId).classList.add('hidden');
+    document.body.style.overflow = 'auto';
+}
+
+// تابع باز کردن مودال تغییر رمز
+function openPasswordModal() {
+    document.getElementById('password-modal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+// تابع ارسال تغییر رمز
+function submitPasswordChange() {
+    const currentPass = document.getElementById('modal-current-password').value;
+    const newPass = document.getElementById('modal-new-password').value;
+    const confirmPass = document.getElementById('modal-confirm-password').value;
+    
+    if (!currentPass || !newPass || !confirmPass) {
+        alert('لطفا تمام فیلدها را پر کنید.');
+        return;
+    }
+    
+    if (newPass !== confirmPass) {
+        alert('رمز عبور جدید با تکرار آن مطابقت ندارد.');
+        return;
+    }
+    
+    // شبیه‌سازی تغییر رمز
+    alert('رمز عبور شما با موفقیت تغییر کرد.');
+    closeModal('password-modal');
+}
+
+// اضافه کردن event listener برای تب تنظیمات
+document.addEventListener('click', function(e) {
+    if (e.target.matches('.tab-button') && e.target.textContent.includes('تنظیمات')) {
+        switchPatientTab('settings');
+    }
+});
+
+// تابع بارگذاری تنظیمات کاربر
+function loadUserSettings() {
+    // شبیه‌سازی بارگذاری تنظیمات از سرور
+    return {
+        firstName: "علی",
+        lastName: "موسوی",
+        nationalId: "0012345678",
+        birthdate: "۱۳۷۵/۰۵/۲۰",
+        phone: "09123456789",
+        email: "ali.mousavi@email.com",
+        address: "تهران، خیابان ولیعصر، پلاک ۱۲۳",
+        notifications: {
+            appointments: true,
+            sms: true,
+            email: false,
+            promo: false
+        }
+    };
+}
+
+// بارگذاری تنظیمات هنگام ورود به تب
+function loadSettings() {
+    const settings = loadUserSettings();
+    
+    // پر کردن فرم
+    document.getElementById('settings-first-name').value = settings.firstName;
+    document.getElementById('settings-last-name').value = settings.lastName;
+    document.getElementById('settings-national-id').value = settings.nationalId;
+    document.getElementById('settings-birthdate').value = settings.birthdate;
+    document.getElementById('settings-phone').value = settings.phone;
+    document.getElementById('settings-email').value = settings.email;
+    document.getElementById('settings-address').value = settings.address;
+    
+    // تنظیمات اعلان‌ها
+    document.getElementById('notif-appointments').checked = settings.notifications.appointments;
+    document.getElementById('notif-sms').checked = settings.notifications.sms;
+    document.getElementById('notif-email').checked = settings.notifications.email;
+    document.getElementById('notif-promo').checked = settings.notifications.promo;
+}
+
+// اصلاح تابع switchPatientTab برای بارگذاری تنظیمات
+const originalSwitchTab = switchPatientTab;
+switchPatientTab = function(tabName) {
+    originalSwitchTab(tabName);
+    
+    if (tabName === 'settings') {
+        loadSettings();
+    }
+};
+
+// مدیریت رویدادهای صفحه
+document.addEventListener('DOMContentLoaded', function() {
+    // مدیریت فرم‌ها
+    const forms = document.querySelectorAll('input, select, textarea');
+    forms.forEach(form => {
+        form.addEventListener('focus', function() {
+            this.parentElement.classList.add('ring-2', 'ring-blue-100');
+        });
+        
+        form.addEventListener('blur', function() {
+            this.parentElement.classList.remove('ring-2', 'ring-blue-100');
+        });
+    });
+    
+    // مدیریت تایمر اعلان‌ها
+    setInterval(() => {
+        // بررسی نوبت‌های نزدیک
+        checkUpcomingAppointments();
+    }, 60000); // هر ۱ دقیقه
+});
+
+// تابع بررسی نوبت‌های نزدیک
+function checkUpcomingAppointments() {
+    // این تابع می‌تواند نوبت‌های نزدیک را بررسی و اعلان دهد
+    console.log('بررسی نوبت‌های نزدیک...');
+}
+
+// ویژگی‌های پیشرفته
+// 1. قابلیت کشیدن و رها کردن برای آپلود عکس
+let dropArea = document.getElementById('profile-picture-upload-area');
+
+['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+    dropArea?.addEventListener(eventName, preventDefaults, false);
+});
+
+function preventDefaults(e) {
+    e.preventDefault();
+    e.stopPropagation();
+}
+
+['dragenter', 'dragover'].forEach(eventName => {
+    dropArea?.addEventListener(eventName, highlight, false);
+});
+
+['dragleave', 'drop'].forEach(eventName => {
+    dropArea?.addEventListener(eventName, unhighlight, false);
+});
+
+function highlight(e) {
+    dropArea.classList.add('border-blue-500', 'bg-blue-50');
+}
+
+function unhighlight(e) {
+    dropArea.classList.remove('border-blue-500', 'bg-blue-50');
+}
+
+dropArea?.addEventListener('drop', handleDrop, false);
+
+function handleDrop(e) {
+    let dt = e.dataTransfer;
+    let files = dt.files;
+    
+    if (files.length > 0) {
+        document.getElementById('profile-picture').files = files;
+        // تریگر تغییر رویداد
+        document.getElementById('profile-picture').dispatchEvent(new Event('change'));
+    }
+}
+
+// 2. اعتبارسنجی بلادرنگ فرم
+function setupRealTimeValidation() {
+    const inputs = document.querySelectorAll('#settings-content input[required]');
+    
+    inputs.forEach(input => {
+        input.addEventListener('input', function() {
+            validateField(this);
+        });
+        
+        input.addEventListener('blur', function() {
+            validateField(this);
+        });
+    });
+}
+
+function validateField(field) {
+    const value = field.value.trim();
+    const errorElement = field.parentElement.querySelector('.error-message');
+    
+    if (!value && field.required) {
+        showFieldError(field, 'این فیلد الزامی است.');
+        return false;
+    }
+    
+    // اعتبارسنجی ایمیل
+    if (field.type === 'email' && value) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(value)) {
+            showFieldError(field, 'لطفا یک ایمیل معتبر وارد کنید.');
+            return false;
+        }
+    }
+    
+    // اعتبارسنجی شماره موبایل
+    if (field.id === 'settings-phone' && value) {
+        const phoneRegex = /^09[0-9]{9}$/;
+        if (!phoneRegex.test(value)) {
+            showFieldError(field, 'لطفا شماره موبایل معتبر وارد کنید.');
+            return false;
+        }
+    }
+    
+    // اعتبارسنجی کد ملی
+    if (field.id === 'settings-national-id' && value) {
+        if (value.length !== 10 || !/^\d{10}$/.test(value)) {
+            showFieldError(field, 'کد ملی باید ۱۰ رقم باشد.');
+            return false;
+        }
+    }
+    
+    // حذف خطا اگر همه چیز درست باشد
+    if (errorElement) {
+        errorElement.remove();
+        field.classList.remove('border-rose-500');
+        field.classList.add('border-slate-200');
+    }
+    
+    return true;
+}
+
+function showFieldError(field, message) {
+    // حذف خطای قبلی
+    const existingError = field.parentElement.querySelector('.error-message');
+    if (existingError) {
+        existingError.remove();
+    }
+    
+    // اضافه کردن خطای جدید
+    const errorElement = document.createElement('div');
+    errorElement.className = 'error-message text-xs text-rose-600 mt-1';
+    errorElement.textContent = message;
+    field.parentElement.appendChild(errorElement);
+    
+    // استایل فیلد
+    field.classList.remove('border-slate-200');
+    field.classList.add('border-rose-500');
+}
+
+// 3. قابلیت جستجو در خدمات
+function setupServiceSearch() {
+    const searchInput = document.createElement('input');
+    searchInput.type = 'text';
+    searchInput.placeholder = 'جستجوی خدمات...';
+    searchInput.className = 'text-sm px-4 py-2 border border-slate-200 rounded-xl w-full max-w-xs';
+    searchInput.id = 'service-search';
+    
+    const serviceContainer = document.querySelector('#services-content .grid');
+    const services = Array.from(serviceContainer.querySelectorAll('.border'));
+    
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.trim().toLowerCase();
+        
+        services.forEach(service => {
+            const serviceName = service.querySelector('h4').textContent.toLowerCase();
+            const serviceDesc = service.querySelector('p').textContent.toLowerCase();
+            
+            if (serviceName.includes(searchTerm) || serviceDesc.includes(searchTerm) || !searchTerm) {
+                service.style.display = 'block';
+            } else {
+                service.style.display = 'none';
+            }
+        });
+    });
+    
+    // اضافه کردن کادر جستجو به هدر خدمات
+    const serviceHeader = document.querySelector('#services-content .flex.items-center.justify-between');
+    serviceHeader.querySelector('div:last-child').prepend(searchInput);
+}
+
+// 4. سیستم ستاره‌گذاری برای خدمات
+function setupServiceRating() {
+    const serviceCards = document.querySelectorAll('#services-content .border');
+    
+    serviceCards.forEach(card => {
+        const ratingContainer = document.createElement('div');
+        ratingContainer.className = 'flex items-center gap-1 mt-2';
+        ratingContainer.innerHTML = `
+            <div class="flex">
+                ${[1,2,3,4,5].map(i => `
+                    <span class="text-xs text-amber-400" data-rating="${i}">★</span>
+                `).join('')}
+            </div>
+            <span class="text-xs text-slate-500">(۰ نظر)</span>
+        `;
+        
+        card.querySelector('.flex.items-center.justify-between').parentElement.appendChild(ratingContainer);
+        
+        // اضافه کردن امکان رای‌دهی
+        ratingContainer.querySelectorAll('span[data-rating]').forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = parseInt(this.getAttribute('data-rating'));
+                alert(`از اینکه به این خدمت ${rating} ستاره دادید متشکریم!`);
+            });
+            
+            star.addEventListener('mouseover', function() {
+                const rating = parseInt(this.getAttribute('data-rating'));
+                highlightStars(ratingContainer, rating);
+            });
+            
+            star.addEventListener('mouseout', function() {
+                resetStars(ratingContainer);
+            });
+        });
+    });
+}
+
+function highlightStars(container, rating) {
+    container.querySelectorAll('span[data-rating]').forEach(star => {
+        const starRating = parseInt(star.getAttribute('data-rating'));
+        if (starRating <= rating) {
+            star.classList.add('text-amber-500');
+            star.classList.remove('text-amber-400');
+        } else {
+            star.classList.add('text-slate-300');
+            star.classList.remove('text-amber-400');
+        }
+    });
+}
+
+function resetStars(container) {
+    container.querySelectorAll('span[data-rating]').forEach(star => {
+        star.classList.remove('text-amber-500', 'text-slate-300');
+        star.classList.add('text-amber-400');
+    });
+}
+
+// 5. نمودار آماری پیشرفت
+function setupProgressChart() {
+    const chartContainer = document.createElement('div');
+    chartContainer.className = 'mt-8';
+    chartContainer.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <h4 class="text-sm font-semibold text-slate-900 mb-4">📊 آمار مراجعات شما</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <div class="text-sm text-slate-600 mb-3">تعداد مراجعات در ۶ ماه اخیر</div>
+                    <div class="space-y-2">
+                        ${['بهمن', 'اسفند', 'فروردین', 'اردیبهشت', 'خرداد', 'تیر'].map((month, i) => `
+                            <div class="flex items-center gap-3">
+                                <div class="text-xs text-slate-600 w-16">${month}</div>
+                                <div class="flex-1 h-4 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-500 rounded-full" style="width: ${Math.random() * 100}%"></div>
+                                </div>
+                                <div class="text-xs text-slate-900 w-8">${Math.floor(Math.random() * 10)}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div>
+                    <div class="text-sm text-slate-600 mb-3">توزیع خدمات دریافتی</div>
+                    <div class="space-y-3">
+                        ${['درمانی', 'پیشگیری', 'زیبایی', 'جراحی'].map((cat, i) => `
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-3 h-3 rounded-full ${['bg-blue-500', 'bg-emerald-500', 'bg-purple-500', 'bg-amber-500'][i]}"></div>
+                                    <div class="text-sm text-slate-900">${cat}</div>
+                                </div>
+                                <div class="text-sm text-slate-600">${Math.floor(Math.random() * 10)} بار</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // اضافه کردن نمودار به تب پرونده پزشکی
+    const medicalContent = document.getElementById('medical-records-content');
+    medicalContent.appendChild(chartContainer);
+}
+
+// مقداردهی اولیه ویژگی‌های پیشرفته
+document.addEventListener('DOMContentLoaded', function() {
+    // بارگذاری داده‌ها
+    loadAppointments();
+    loadMedicalRecords();
+    
+    // راه‌اندازی ویژگی‌های پیشرفته
+    setTimeout(() => {
+        setupRealTimeValidation();
+        setupServiceSearch();
+        setupServiceRating();
+        setupProgressChart();
+    }, 1000);
+    
+    // راه‌اندازی Service Worker برای حالت آفلاین
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').then(() => {
+            console.log('Service Worker ثبت شد');
+        }).catch(error => {
+            console.log('خطا در ثبت Service Worker:', error);
+        });
+    }
+    
+    // راه‌اندازی Push Notifications
+    if ('Notification' in window && 'serviceWorker' in navigator) {
+        if (Notification.permission === 'default') {
+            // درخواست اجازه برای اعلان‌ها
+            setTimeout(() => {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        console.log('اجازه اعلان‌ها داده شد');
+                        subscribeToNotifications();
+                    }
+                });
+            }, 5000);
+        }
+    }
+});
+
+// تابع عضویت در اعلان‌ها
+function subscribeToNotifications() {
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.ready.then(registration => {
+            registration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array('YOUR_PUBLIC_VAPID_KEY_HERE')
+            }).then(subscription => {
+                console.log('عضویت در اعلان‌ها:', subscription);
+                // ارسال subscription به سرور
+            }).catch(error => {
+                console.log('خطا در عضویت:', error);
+            });
+        });
+    }
+}
+
+// تبدیل کلید VAPID
+function urlBase64ToUint8Array(base64String) {
+    const padding = '='.repeat((4 - base64String.length % 4) % 4);
+    const base64 = (base64String + padding)
+        .replace(/\-/g, '+')
+        .replace(/_/g, '/');
+    
+    const rawData = window.atob(base64);
+    const outputArray = new Uint8Array(rawData.length);
+    
+    for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+    }
+    return outputArray;
+}
+
+// مدیریت حالت آفلاین
+window.addEventListener('online', function() {
+    showNotification('اتصال اینترنت برقرار شد.', 'success');
+    // همگام‌سازی داده‌های آفلاین
+    syncOfflineData();
+});
+
+window.addEventListener('offline', function() {
+    showNotification('اتصال اینترنت قطع شد. در حالت آفلاین کار می‌کنید.', 'info');
+});
+
+// همگام‌سازی داده‌های آفلاین
+function syncOfflineData() {
+    // بررسی و ارسال داده‌های ذخیره شده در localStorage
+    const offlineData = JSON.parse(localStorage.getItem('offlineData') || '[]');
+    
+    if (offlineData.length > 0) {
+        showNotification('در حال همگام‌سازی داده‌های آفلاین...', 'info');
+        
+        // شبیه‌سازی ارسال داده‌ها به سرور
+        setTimeout(() => {
+            localStorage.removeItem('offlineData');
+            showNotification('داده‌های آفلاین با موفقیت همگام شدند.', 'success');
+        }, 2000);
+    }
+}
+
+// ذخیره داده‌ها هنگام آفلاین بودن
+function saveOfflineData(data) {
+    const offlineData = JSON.parse(localStorage.getItem('offlineData') || '[]');
+    offlineData.push({
+        ...data,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('offlineData', JSON.stringify(offlineData));
+}
+
+// به‌روزرسانی تابع confirmAppointment برای پشتیبانی آفلاین
+const originalConfirmAppointment = confirmAppointment;
+confirmAppointment = function() {
+    if (!navigator.onLine) {
+        // ذخیره در حالت آفلاین
+        const appointmentData = {
+            service: document.getElementById('summary-service').textContent,
+            doctor: document.getElementById('summary-doctor').textContent,
+            date: document.getElementById('summary-date').textContent,
+            time: document.getElementById('summary-time').textContent,
+            type: 'appointment'
+        };
+        
+        saveOfflineData(appointmentData);
+        showNotification('نوبت شما به صورت آفلاین ذخیره شد و پس از اتصال اینترنت ارسال می‌شود.', 'info');
+        resetAppointmentForm();
+        switchPatientTab('my-appointments');
+        return;
+    }
+    
+    originalConfirmAppointment();
+};
+
+// دسترسی سریع (کیبورد شورتکات‌ها)
+document.addEventListener('keydown', function(e) {
+    // Ctrl + S برای ذخیره تنظیمات
+    if (e.ctrlKey && e.key === 's') {
+        e.preventDefault();
+        saveSettings();
+    }
+    
+    // Ctrl + B برای رزرو نوبت جدید
+    if (e.ctrlKey && e.key === 'b') {
+        e.preventDefault();
+        switchPatientTab('book-appointment');
+    }
+    
+    // Ctrl + M برای پرونده پزشکی
+    if (e.ctrlKey && e.key === 'm') {
+        e.preventDefault();
+        switchPatientTab('medical-records');
+    }
+    
+    // Esc برای بستن مودال‌ها
+    if (e.key === 'Escape') {
+        document.querySelectorAll('[class*="modal"]').forEach(modal => {
+            if (!modal.classList.contains('hidden')) {
+                closeModal(modal.id);
+            }
+        });
+    }
+});
+
+// قابلیت کشیدن و مرتب کردن نوبت‌ها
+function makeAppointmentsDraggable() {
+    const appointmentsList = document.getElementById('appointments-list');
+    
+    if (appointmentsList) {
+        Sortable.create(appointmentsList, {
+            animation: 150,
+            handle: '.cursor-move',
+            ghostClass: 'bg-blue-50',
+            onEnd: function(evt) {
+                console.log('مرتب‌سازی تغییر کرد:', evt.oldIndex, '→', evt.newIndex);
+                // ذخیره ترتیب جدید
+            }
+        });
+    }
+}
+
+// تابع چاپ نسخه
+function printPrescription(prescriptionId) {
+    window.open(`/print/prescription/${prescriptionId}`, '_blank');
+}
+
+// تابع اشتراک‌گذاری نوبت
+function shareAppointment(appointmentId) {
+    if (navigator.share) {
+        navigator.share({
+            title: 'نوبت دندانپزشکی',
+            text: `نوبت دندانپزشکی من در کلینیک دکتر رضایی`,
+            url: window.location.href
+        });
+    } else {
+        // کپی لینک
+        navigator.clipboard.writeText(window.location.href).then(() => {
+            showNotification('لینک نوبت در کلیپ‌بورد کپی شد.', 'success');
+        });
+    }
+}
+
+// راه‌اندازی نهایی
+setTimeout(() => {
+    makeAppointmentsDraggable();
+}, 1500);
+</script>
+
+<!-- استایل‌های اضافی -->
+<style>
+/* انیمیشن‌ها */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+.tab-content.active {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* استایل‌های سفارشی */
+.progress-bar {
+    transition: width 0.3s ease;
+}
+
+.cursor-move {
+    cursor: move;
+}
+
+.shadow-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.hover-lift:hover {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+}
+
+/* استایل‌های ریسپانسیو */
+@media (max-width: 768px) {
+    .mobile-stack {
+        flex-direction: column !important;
+    }
+    
+    .mobile-full {
+        width: 100% !important;
+    }
+}
+
+/* پشتیبانی از حالت تاریک */
+@media (prefers-color-scheme: dark) {
+    .dark-mode-invert {
+        filter: invert(1) hue-rotate(180deg);
+    }
+}
+
+/* استایل برای پرینت */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .print-only {
+        display: block !important;
+    }
+}
+</style>

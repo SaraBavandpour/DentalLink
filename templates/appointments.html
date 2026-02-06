@@ -1,0 +1,399 @@
+<section id="appointments-page" 
+         data-title="مدیریت نوبت‌ها" 
+         data-breadcrumb="نوبت‌ها / لیست نوبت‌ها"
+         data-script="appointment"
+         class="max-w-7xl mx-auto">
+
+    <!-- هدر صفحه -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-900">📅 مدیریت نوبت‌ها</h2>
+        <p class="text-slate-600 mt-1">مدیریت و پیگیری نوبت‌های کلینیک دندانپزشکی</p>
+    </div>
+
+    <!-- KPI Cards  -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <!-- بیماران فعال -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">نوبت‌های امروز</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900">18</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        در انتظار: <span class="text-amber-600 font-semibold">5</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center ring-1 ring-indigo-100">
+                    📅
+                </div>
+            </div>
+        </div>
+
+        <!-- نوبت‌های امروز -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">نوبت‌های آینده</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900">42</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        فردا: <span class="text-blue-600 font-semibold">8</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center ring-1 ring-blue-100">
+                    ⏰
+                </div>
+            </div>
+        </div>
+
+        <!-- درآمد ماه جاری -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">تکمیل شده</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900">156</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        این هفته: <span class="text-emerald-600 font-semibold">+18%</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center ring-1 ring-emerald-100">
+                    ✅
+                </div>
+            </div>
+        </div>
+
+        <!-- هزینه‌های باز -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">لغو شده</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900">7</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        این ماه: <span class="text-rose-600 font-semibold">3</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center ring-1 ring-rose-100">
+                    ❌
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- دو ستون: جدول + اطلاعات جانبی -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- جدول اصلی (دو سوم صفحه) -->
+        <div class="lg:col-span-2">
+            <!-- کارت جدول -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+                <!-- هدر جدول -->
+                <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">لیست نوبت‌ها</h3>
+                        <p class="text-[12px] text-slate-500 mt-1">مدیریت و پیگیری تمام نوبت‌های کلینیک</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="text-sm px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+                            <span>📤</span>
+                            <span>خروجی</span>
+                        </button>
+                        <button class="text-sm px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 flex items-center gap-2">
+                            <span>+</span>
+                            <span>نوبت جدید</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- فیلترها -->
+                <div class="p-4 border-b border-slate-200 bg-slate-50/50">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-[12px] text-slate-500 mb-1">تاریخ</label>
+                            <input type="date" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[12px] text-slate-500 mb-1">پزشک</label>
+                            <select class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                                <option value="">همه پزشکان</option>
+                                <option value="1">دکتر رضایی</option>
+                                <option value="2">دکتر صالحی</option>
+                                <option value="3">دکتر محمدی</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[12px] text-slate-500 mb-1">وضعیت</label>
+                            <select class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                                <option value="">همه وضعیت‌ها</option>
+                                <option value="pending">در انتظار</option>
+                                <option value="confirmed">تأیید شده</option>
+                                <option value="completed">تکمیل شده</option>
+                                <option value="cancelled">لغو شده</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button class="w-full px-3 py-2 text-sm bg-slate-900 text-white rounded-xl hover:bg-slate-800">
+                                🔍 جستجو
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول -->
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-slate-50">
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">بیمار</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">پزشک</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">تاریخ و زمان</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">خدمات</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">وضعیت</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- ردیف ۱ -->
+                            <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                <td class="p-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+                                            👤
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-slate-900">علی موسوی</div>
+                                            <div class="text-[11px] text-slate-500">0912***1234</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-4 text-sm text-slate-700">دکتر رضایی</td>
+                                <td class="p-4">
+                                    <div class="text-sm text-slate-900">امروز • ۱۵:۳۰</div>
+                                    <div class="text-[11px] text-slate-500">5 دقیقه دیگر</div>
+                                </td>
+                                <td class="p-4 text-sm text-slate-700">درمان ریشه</td>
+                                <td class="p-4">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 ring-1 ring-amber-200">
+                                        ● در انتظار
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                    <button class="text-[11px] px-3 py-1 rounded-lg border border-slate-200 hover:bg-slate-50">
+                                        ویرایش
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <!-- ردیف ۲ -->
+                            <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                <td class="p-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+                                            👤
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-slate-900">مریم احمدی</div>
+                                            <div class="text-[11px] text-slate-500">0918***5678</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-4 text-sm text-slate-700">دکتر صالحی</td>
+                                <td class="p-4">
+                                    <div class="text-sm text-slate-900">فردا • ۱۰:۰۰</div>
+                                    <div class="text-[11px] text-slate-500">جلسه دوم</div>
+                                </td>
+                                <td class="p-4 text-sm text-slate-700">جرم‌گیری</td>
+                                <td class="p-4">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">
+                                        ● تأیید شده
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                    <button class="text-[11px] px-3 py-1 rounded-lg border border-slate-200 hover:bg-slate-50">
+                                        ویرایش
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <!-- ردیف ۳ -->
+                            <tr class="border-b border-slate-100 hover:bg-slate-50">
+                                <td class="p-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+                                            👤
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-slate-900">محمد حسینی</div>
+                                            <div class="text-[11px] text-slate-500">0913***9012</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-4 text-sm text-slate-700">دکتر محمدی</td>
+                                <td class="p-4">
+                                    <div class="text-sm text-slate-900">دیروز • ۱۱:۰۰</div>
+                                    <div class="text-[11px] text-slate-500">تکمیل شده</div>
+                                </td>
+                                <td class="p-4 text-sm text-slate-700">کشیدن دندان</td>
+                                <td class="p-4">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 ring-1 ring-blue-200">
+                                        ● تکمیل شده
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                    <button class="text-[11px] px-3 py-1 rounded-lg border border-slate-200 hover:bg-slate-50">
+                                        جزئیات
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <!-- ردیف ۴ -->
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+                                            👤
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-slate-900">فاطمه کریمی</div>
+                                            <div class="text-[11px] text-slate-500">0910***3456</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-4 text-sm text-slate-700">دکتر رضایی</td>
+                                <td class="p-4">
+                                    <div class="text-sm text-slate-900">۲ روز پیش • ۱۴:۰۰</div>
+                                    <div class="text-[11px] text-slate-500">لغو توسط بیمار</div>
+                                </td>
+                                <td class="p-4 text-sm text-slate-700">معاینه اولیه</td>
+                                <td class="p-4">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 ring-1 ring-rose-200">
+                                        ● لغو شده
+                                    </span>
+                                </td>
+                                <td class="p-4">
+                                    <button class="text-[11px] px-3 py-1 rounded-lg border border-slate-200 hover:bg-slate-50">
+                                        حذف
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- فوتر جدول -->
+                <div class="p-4 border-t border-slate-200 flex items-center justify-between">
+                    <div class="text-[12px] text-slate-500">
+                        نمایش ۱-۴ از ۱۸ نوبت
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center">
+                            ←
+                        </button>
+                        <button class="w-8 h-8 rounded-lg bg-slate-900 text-white hover:bg-slate-800">1</button>
+                        <button class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50">2</button>
+                        <button class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50">3</button>
+                        <button class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center">
+                            →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ستون سمت چپ  -->
+        <div class="space-y-6">
+            <!-- کارت نوبت‌های نزدیک -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">نوبت‌های نزدیک</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">آینده‌ترین نوبت‌های امروز</p>
+                </div>
+                <div class="p-5 space-y-3">
+                    <!-- آیتم نوبت -->
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl hover:bg-slate-50 transition border border-slate-200">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-semibold text-slate-900 truncate">علی موسوی</span>
+                                <span class="text-[11px] text-slate-500">•</span>
+                                <span class="text-[11px] text-slate-500">دکتر رضایی</span>
+                            </div>
+                            <div class="mt-1 text-[12px] text-slate-500">امروز • ۱۵:۳۰ • درمان ریشه</div>
+                        </div>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 ring-1 ring-amber-200">
+                            ● 5 دقیقه دیگر
+                        </span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl hover:bg-slate-50 transition border border-slate-200">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-semibold text-slate-900 truncate">سارا محمدی</span>
+                                <span class="text-[11px] text-slate-500">•</span>
+                                <span class="text-[11px] text-slate-500">دکتر صالحی</span>
+                            </div>
+                            <div class="mt-1 text-[12px] text-slate-500">امروز • ۱۶:۱۵ • معاینه</div>
+                        </div>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 ring-1 ring-blue-200">
+                            ● 50 دقیقه دیگر
+                        </span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl hover:bg-slate-50 transition border border-slate-200">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-semibold text-slate-900 truncate">رضا کریمی</span>
+                                <span class="text-[11px] text-slate-500">•</span>
+                                <span class="text-[11px] text-slate-500">دکتر محمدی</span>
+                            </div>
+                            <div class="mt-1 text-[12px] text-slate-500">امروز • ۱۷:۰۰ • جرم‌گیری</div>
+                        </div>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 ring-1 ring-blue-200">
+                            ● 1:35 بعد
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت آمار سریع -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">آمار نوبت‌ها</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">بررسی هفتگی</p>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">نوبت‌های امروز</span>
+                            <span class="font-semibold">18</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-indigo-600 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">تأیید شده</span>
+                            <span class="font-semibold">13</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-600 rounded-full" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">در انتظار</span>
+                            <span class="font-semibold">5</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-amber-600 rounded-full" style="width: 28%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 border-t border-slate-200">
+                        <button class="w-full px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm">
+                            مشاهده گزارش کامل
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

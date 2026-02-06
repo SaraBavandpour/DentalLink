@@ -1,0 +1,457 @@
+<section id="reports-page" 
+         data-title="گزارش‌های مدیریتی" 
+         data-breadcrumb="گزارش‌ها / داشبورد مدیریتی"
+         data-script="reports"
+         class="max-w-7xl mx-auto">
+
+    <!-- هدر صفحه -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-900">📊 گزارش‌های مدیریتی کلینیک</h2>
+        <p class="text-slate-600 mt-1">آمار و گزارش‌های جامع عملکرد کلینیک، پزشکان و مالی</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <!-- درآمد کل -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">درآمد ماه جاری</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="monthly-revenue">85.3M</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        نسبت به ماه قبل: <span class="text-emerald-600 font-semibold" id="revenue-change">+6%</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center ring-1 ring-emerald-100">
+                    💰
+                </div>
+            </div>
+        </div>
+
+        <!-- تعداد ویزیت -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">ویزیت ماه جاری</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="monthly-visits">324</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        میانگین روزانه: <span class="text-blue-600 font-semibold" id="daily-avg">15</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center ring-1 ring-blue-100">
+                    🏥
+                </div>
+            </div>
+        </div>
+
+        <!-- بیماران جدید -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">بیماران جدید</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="new-patients">48</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        رشد: <span class="text-emerald-600 font-semibold" id="patient-growth">+12%</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center ring-1 ring-indigo-100">
+                    👥
+                </div>
+            </div>
+        </div>
+
+        <!-- رضایت بیماران -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">رضایت بیماران</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="satisfaction-rate">94%</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        بازخورد مثبت: <span class="text-amber-600 font-semibold" id="positive-feedback">305</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center ring-1 ring-amber-100">
+                    ⭐
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- دو ستون: گزارش‌های اصلی + گزارش‌های سریع -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- گزارش‌های اصلی (دو سوم صفحه) -->
+        <div class="lg:col-span-2">
+            <!-- کارت گزارش مالی -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden mb-6">
+                <!-- هدر گزارش مالی -->
+                <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">💰 گزارش مالی ماهانه</h3>
+                        <p class="text-[12px] text-slate-500 mt-1">درآمد، هزینه و سود خالص</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="financial-period" class="text-sm px-3 py-2 border border-slate-200 rounded-xl bg-white">
+                            <option value="month">ماه جاری</option>
+                            <option value="quarter">فصل جاری</option>
+                            <option value="year">سال جاری</option>
+                        </select>
+                        <button onclick="exportFinancialReport()" 
+                                class="text-sm px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+                            <span>📊</span>
+                            <span>خروجی</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- محتوای گزارش مالی -->
+                <div class="p-5">
+                    <!-- خلاصه مالی -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                            <div class="text-sm text-emerald-700 mb-1">درآمد کل</div>
+                            <div class="text-2xl font-bold text-emerald-900" id="total-income">85,300,000</div>
+                            <div class="text-[12px] text-emerald-600 mt-1">تومان</div>
+                        </div>
+                        
+                        <div class="p-4 bg-rose-50 rounded-xl border border-rose-100">
+                            <div class="text-sm text-rose-700 mb-1">هزینه کل</div>
+                            <div class="text-2xl font-bold text-rose-900" id="total-expenses">42,150,000</div>
+                            <div class="text-[12px] text-rose-600 mt-1">تومان</div>
+                        </div>
+                        
+                        <div class="p-4 bg-blue-50 rounded-xl border border-blue-100">
+                            <div class="text-sm text-blue-700 mb-1">سود خالص</div>
+                            <div class="text-2xl font-bold text-blue-900" id="net-profit">43,150,000</div>
+                            <div class="text-[12px] text-blue-600 mt-1">تومان</div>
+                        </div>
+                    </div>
+
+                    <!-- نمودار درآمد -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-sm font-semibold text-slate-900">درآمد ماه‌های اخیر</h4>
+                            <div class="text-[12px] text-slate-500">میلیون تومان</div>
+                        </div>
+                        <div class="space-y-2">
+                            <!-- ماه بهمن -->
+                            <div class="flex items-center">
+                                <div class="w-16 text-sm text-slate-600">بهمن</div>
+                                <div class="flex-1 h-6 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-500 rounded-full" style="width: 85%"></div>
+                                </div>
+                                <div class="w-16 text-right text-sm font-semibold text-slate-900">85.3</div>
+                            </div>
+                            <!-- ماه دی -->
+                            <div class="flex items-center">
+                                <div class="w-16 text-sm text-slate-600">دی</div>
+                                <div class="flex-1 h-6 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-400 rounded-full" style="width: 80%"></div>
+                                </div>
+                                <div class="w-16 text-right text-sm font-semibold text-slate-900">80.5</div>
+                            </div>
+                            <!-- ماه آذر -->
+                            <div class="flex items-center">
+                                <div class="w-16 text-sm text-slate-600">آذر</div>
+                                <div class="flex-1 h-6 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-300 rounded-full" style="width: 75%"></div>
+                                </div>
+                                <div class="w-16 text-right text-sm font-semibold text-slate-900">75.2</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- جدول جزئیات درآمد -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="bg-slate-50">
+                                    <th class="p-3 text-right text-slate-600 border-b border-slate-200">خدمات</th>
+                                    <th class="p-3 text-right text-slate-600 border-b border-slate-200">تعداد</th>
+                                    <th class="p-3 text-right text-slate-600 border-b border-slate-200">درآمد</th>
+                                    <th class="p-3 text-right text-slate-600 border-b border-slate-200">سهم</th>
+                                </tr>
+                            </thead>
+                            <tbody id="revenue-details">
+                                <!-- با JS پر می‌شود -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت گزارش عملکرد پزشکان -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+                <!-- هدر گزارش پزشکان -->
+                <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">👨‍⚕️ گزارش عملکرد پزشکان</h3>
+                        <p class="text-[12px] text-slate-500 mt-1">مقایسه عملکرد پزشکان بر اساس معیارهای مختلف</p>
+                    </div>
+                    <button onclick="exportDoctorsReport()" 
+                            class="text-sm px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+                        <span>📋</span>
+                        <span>خروجی</span>
+                    </button>
+                </div>
+
+                <!-- محتوای گزارش پزشکان -->
+                <div class="p-5">
+                    <!-- فیلترهای گزارش -->
+                    <div class="mb-6 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-[12px] text-slate-500 mb-1">دوره زمانی</label>
+                                <select id="doctors-period" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg">
+                                    <option value="month">ماه جاری</option>
+                                    <option value="quarter">فصل جاری</option>
+                                    <option value="year">سال جاری</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[12px] text-slate-500 mb-1">مرتب‌سازی</label>
+                                <select id="sort-doctors" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg">
+                                    <option value="revenue">بیشترین درآمد</option>
+                                    <option value="visits">بیشترین ویزیت</option>
+                                    <option value="satisfaction">بیشترین رضایت</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[12px] text-slate-500 mb-1">تعداد نمایش</label>
+                                <select id="doctors-limit" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg">
+                                    <option value="5">5 پزشک برتر</option>
+                                    <option value="10">10 پزشک برتر</option>
+                                    <option value="all">همه پزشکان</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- جدول عملکرد پزشکان -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="bg-slate-50">
+                                    <th class="p-3 text-right text-slate-600 border-b border-slate-200">پزشک</th>
+                                    <th class="p-3 text-right text-slate-600 border-b border-slate-200">ویزیت</th>
+                                    <th class="p-3 text-right text-slate-600 border-b border-slate-200">درآمد</th>
+                                    <th class="p-3 text-right text-slate-600 border-b border-slate-200">رضایت</th>
+                                    <th class="p-3 text-right text-slate-600 border-b border-slate-200">عملکرد</th>
+                                </tr>
+                            </thead>
+                            <tbody id="doctors-performance">
+                                <!-- با JS پر می‌شود -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- آمار کلی پزشکان -->
+                    <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="p-3 bg-blue-50 rounded-xl border border-blue-100">
+                            <div class="text-sm text-blue-700 mb-1">میانگین ویزیت روزانه</div>
+                            <div class="text-lg font-bold text-blue-900">14</div>
+                        </div>
+                        <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
+                            <div class="text-sm text-emerald-700 mb-1">میانگین رضایت</div>
+                            <div class="text-lg font-bold text-emerald-900">92%</div>
+                        </div>
+                        <div class="p-3 bg-amber-50 rounded-xl border border-amber-100">
+                            <div class="text-sm text-amber-700 mb-1">بیشترین درآمد</div>
+                            <div class="text-lg font-bold text-amber-900">دکتر رضایی</div>
+                        </div>
+                        <div class="p-3 bg-purple-50 rounded-xl border border-purple-100">
+                            <div class="text-sm text-purple-700 mb-1">بیشترین رضایت</div>
+                            <div class="text-lg font-bold text-purple-900">دکتر صالحی</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ستون سمت چپ (یک سوم صفحه) - گزارش‌های سریع -->
+        <div class="space-y-6">
+            <!-- کارت گزارش‌های سریع -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">⚡ گزارش‌های سریع</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">دسترسی سریع به گزارش‌های پرکاربرد</p>
+                </div>
+                <div class="p-5 space-y-3">
+                    <button onclick="generateReport('daily')" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-blue-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">گزارش روزانه</div>
+                            <div class="text-[12px] text-slate-500">ویزیت‌ها و درآمد امروز</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                            📅
+                        </div>
+                    </button>
+                    
+                    <button onclick="generateReport('weekly')" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-emerald-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">گزارش هفتگی</div>
+                            <div class="text-[12px] text-slate-500">مقایسه عملکرد هفته</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            📈
+                        </div>
+                    </button>
+                    
+                    <button onclick="generateReport('patient-analysis')" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-rose-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">تحلیل بیماران</div>
+                            <div class="text-[12px] text-slate-500">رفتار و وفاداری بیماران</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
+                            👥
+                        </div>
+                    </button>
+                    
+                    <button onclick="generateReport('services-performance')" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-amber-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">عملکرد خدمات</div>
+                            <div class="text-[12px] text-slate-500">محبوبیت و درآمد خدمات</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+                            🛠️
+                        </div>
+                    </button>
+                    
+                    <button onclick="generateReport('financial-summary')" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-purple-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">خلاصه مالی</div>
+                            <div class="text-[12px] text-slate-500">درآمد، هزینه و سود</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center">
+                            💰
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- کارت آمار کلیدی -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">🔑 آمار کلیدی</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">شاخص‌های مهم عملکرد کلینیک</p>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                                <span class="text-sm text-slate-700">نرخ اشغال کلینیک</span>
+                            </div>
+                            <span class="text-sm font-semibold text-slate-900">78%</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                                <span class="text-sm text-slate-700">میانگین زمان انتظار</span>
+                            </div>
+                            <span class="text-sm font-semibold text-slate-900">8 دقیقه</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-amber-500"></div>
+                                <span class="text-sm text-slate-700">نرخ عدم حضور</span>
+                            </div>
+                            <span class="text-sm font-semibold text-slate-900">4.2%</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-rose-500"></div>
+                                <span class="text-sm text-slate-700">نرخ بازگشت بیماران</span>
+                            </div>
+                            <span class="text-sm font-semibold text-slate-900">65%</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-purple-500"></div>
+                                <span class="text-sm text-slate-700">میانگین هزینه هر ویزیت</span>
+                            </div>
+                            <span class="text-sm font-semibold text-slate-900">263,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 border-t border-slate-200">
+                        <button onclick="viewAllMetrics()" class="w-full px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm">
+                            مشاهده همه شاخص‌ها
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت تولید گزارش -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">🔄 تولید گزارش سفارشی</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">ساخت گزارش بر اساس نیاز شما</p>
+                </div>
+                <div class="p-5 space-y-3">
+                    <div>
+                        <label class="block text-sm text-slate-600 mb-1">نوع گزارش</label>
+                        <select id="custom-report-type" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
+                            <option value="financial">گزارش مالی</option>
+                            <option value="performance">عملکرد پزشکان</option>
+                            <option value="patient">تحلیل بیماران</option>
+                            <option value="services">عملکرد خدمات</option>
+                            <option value="marketing">گزارش بازاریابی</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-slate-600 mb-1">دوره زمانی</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="date" id="report-start-date" 
+                                   class="px-3 py-2 border border-slate-200 rounded-lg text-sm">
+                            <input type="date" id="report-end-date" 
+                                   class="px-3 py-2 border border-slate-200 rounded-lg text-sm">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-slate-600 mb-1">فرمت خروجی</label>
+                        <div class="flex items-center gap-3">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="report-format" value="pdf" checked class="w-4 h-4 text-blue-600">
+                                <span class="text-sm text-slate-700">PDF</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="report-format" value="excel" class="w-4 h-4 text-blue-600">
+                                <span class="text-sm text-slate-700">Excel</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-2">
+                        <button onclick="generateCustomReport()" class="w-full px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm">
+                            تولید گزارش
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal مشاهده گزارش -->
+<div id="reportModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <!-- با JS پر می‌شود -->
+</div>
+
+<!-- Modal بارگذاری -->
+<div id="loadingModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl p-8">
+        <div class="w-12 h-12 border-4 border-slate-900 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+        <div class="text-center text-slate-700">در حال تولید گزارش...</div>
+    </div>
+</div>

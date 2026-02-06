@@ -1,0 +1,782 @@
+<section id="radiology-page" 
+         data-title="سیستم رادیولوژی" 
+         data-breadcrumb="پرونده پزشکی / رادیولوژی"
+         data-script="radiology"
+         class="max-w-7xl mx-auto">
+
+    <!-- هدر صفحه -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-900">📷 سیستم تصاویر رادیولوژی</h2>
+        <p class="text-slate-600 mt-1">مدیریت، مشاهده و اشتراک‌گذاری تصاویر دندانپزشکی</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <!-- کل تصاویر -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">کل تصاویر</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="total-images">12</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        حجم کل: <span class="text-blue-600 font-semibold" id="total-size">54.2 MB</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center ring-1 ring-blue-100">
+                    📷
+                </div>
+            </div>
+        </div>
+
+        <!-- تصاویر جدید -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">ماه جاری</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="monthly-images">3</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        آخرین: <span class="text-emerald-600 font-semibold" id="last-upload">۳ روز پیش</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center ring-1 ring-emerald-100">
+                    📤
+                </div>
+            </div>
+        </div>
+
+        <!-- تصاویر دارای توضیح -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">دارای توضیح</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="annotated-images">8</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        توسط: <span class="text-amber-600 font-semibold" id="annotated-by">دکتر رضایی</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center ring-1 ring-amber-100">
+                    ✏️
+                </div>
+            </div>
+        </div>
+
+        <!-- تصاویر قابل اشتراک -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">اشتراک‌گذاری</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="shared-images">5</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        آخرین اشتراک: <span class="text-purple-600 font-semibold" id="last-share">۱ هفته پیش</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center ring-1 ring-purple-100">
+                    📤
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- دو ستون: جدول تصاویر + ابزارها -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- جدول اصلی تصاویر (دو سوم صفحه) -->
+        <div class="lg:col-span-2">
+            <!-- کارت جدول تصاویر -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+                <!-- هدر جدول -->
+                <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">📁 آرشیو تصاویر رادیولوژی</h3>
+                        <p class="text-[12px] text-slate-500 mt-1">مدیریت و ویرایش تصاویر پزشکی</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="exportRadiology()" 
+                                class="text-sm px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+                            <span>📤</span>
+                            <span>خروجی</span>
+                        </button>
+                        <button onclick="openUploadModal()" 
+                                class="text-sm px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 flex items-center gap-2">
+                            <span>+</span>
+                            <span>آپلود جدید</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- فیلترها و جستجو -->
+                <div class="p-4 border-b border-slate-200 bg-slate-50/50">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-[12px] text-slate-500 mb-1">جستجو</label>
+                            <input type="text" id="search-radiology" 
+                                   placeholder="نام تصویر، توضیحات..." 
+                                   class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-100 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[12px] text-slate-500 mb-1">نوع تصویر</label>
+                            <select id="filter-type" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                                <option value="">همه نوع‌ها</option>
+                                <option value="opg">OPG (پانورامیک)</option>
+                                <option value="periapical">پری‌اپیکال</option>
+                                <option value="ct-scan">سی‌تی اسکن</option>
+                                <option value="bitewing">بایت وینگ</option>
+                                <option value="cephalometric">سفالومتری</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[12px] text-slate-500 mb-1">وضعیت</label>
+                            <select id="filter-status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                                <option value="">همه وضعیت‌ها</option>
+                                <option value="annotated">دارای توضیح</option>
+                                <option value="shared">اشتراک گذاشته</option>
+                                <option value="recent">جدید</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="filterImages()" 
+                                    class="w-full px-3 py-2 text-sm bg-slate-900 text-white rounded-xl hover:bg-slate-800 flex items-center justify-center gap-2">
+                                <span>🔍</span>
+                                <span>جستجو</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول تصاویر -->
+                <div class="overflow-x-auto" id="radiology-table-container">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-slate-50">
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">تصویر</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">نوع</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">تاریخ</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">حجم</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">وضعیت</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="radiology-table-body">
+                            <!-- با JS پر می‌شود -->
+                            <tr>
+                                <td colspan="6" class="p-8 text-center">
+                                    <div class="w-8 h-8 border-3 border-slate-900 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+                                    <div class="text-slate-500">در حال بارگذاری تصاویر...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- فوتر جدول -->
+                <div class="p-4 border-t border-slate-200 flex items-center justify-between">
+                    <div class="text-[12px] text-slate-500" id="radiology-summary">
+                        در حال بارگذاری...
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="previousPage()" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center">
+                            ←
+                        </button>
+                        <span class="text-sm text-slate-700">
+                            صفحه <span id="current-page">1</span>
+                        </span>
+                        <button onclick="nextPage()" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center">
+                            →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ستون سمت چپ (یک سوم صفحه) - دسته‌بندی و ابزارها -->
+        <div class="space-y-6">
+            <!-- کارت انواع تصاویر -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">🗂️ انواع تصاویر</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">تعداد تصاویر در هر نوع</p>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="space-y-3">
+                        <!-- OPG -->
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-blue-50/50 border border-blue-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                                    🦷
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">OPG (پانورامیک)</div>
+                                    <div class="text-[12px] text-slate-600">عکس کامل فک</div>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">4</span>
+                        </div>
+                        
+                        <!-- پری‌اپیکال -->
+                        <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 border border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                    📸
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">پری‌اپیکال</div>
+                                    <div class="text-[12px] text-slate-600">متمرکز بر یک دندان</div>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">3</span>
+                        </div>
+                        
+                        <!-- سی‌تی اسکن -->
+                        <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 border border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center">
+                                    🧬
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">سی‌تی اسکن</div>
+                                    <div class="text-[12px] text-slate-600">سه بعدی فک</div>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">2</span>
+                        </div>
+                        
+                        <!-- بایت وینگ -->
+                        <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 border border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+                                    🦴
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">بایت وینگ</div>
+                                    <div class="text-[12px] text-slate-600">دندان‌های خلفی</div>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">2</span>
+                        </div>
+                        
+                        <!-- سفالومتری -->
+                        <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 border border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
+                                    👤
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">سفالومتری</div>
+                                    <div class="text-[12px] text-slate-600">نمای جانبی جمجمه</div>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">1</span>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 border-t border-slate-200">
+                        <button onclick="manageTypes()" class="w-full px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm">
+                            مدیریت انواع تصاویر
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت آمار تصاویر -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">📊 آمار تصاویر</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">ماه جاری</p>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">بیشترین آپلود</span>
+                            <span class="font-semibold text-slate-900">OPG</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-600 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">میانگین حجم</span>
+                            <span class="font-semibold text-slate-900">4.5 MB</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-600 rounded-full" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">اشتراک‌گذاری</span>
+                            <span class="font-semibold text-slate-900">42%</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-purple-600 rounded-full" style="width: 42%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">دارای توضیح</span>
+                            <span class="font-semibold text-slate-900">67%</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-amber-600 rounded-full" style="width: 67%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 border-t border-slate-200">
+                        <button onclick="viewRadiologyReport()" class="w-full px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm">
+                            گزارش کامل آمار
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت ابزارهای سریع -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">⚡ ابزارهای سریع</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">دسترسی سریع به عملیات پرکاربرد</p>
+                </div>
+                <div class="p-5 space-y-3">
+                    <button onclick="batchShareWithDoctor()" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-blue-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">اشتراک دسته‌جمعی</div>
+                            <div class="text-[12px] text-slate-500">ارسال به پزشک معالج</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                            👨‍⚕️
+                        </div>
+                    </button>
+                    
+                    <button onclick="downloadAllImages()" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-emerald-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">دانلود همه</div>
+                            <div class="text-[12px] text-slate-500">فشرده در یک فایل</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            📦
+                        </div>
+                    </button>
+                    
+                    <button onclick="openCompareTool()" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-purple-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">مقایسه تصاویر</div>
+                            <div class="text-[12px] text-slate-500">مقایسه قبل و بعد</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center">
+                            ⚖️
+                        </div>
+                    </button>
+                    
+                    <button onclick="openAnnotationTool()" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-amber-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">توضیحات گروهی</div>
+                            <div class="text-[12px] text-slate-500">اضافه کردن توضیح به چند تصویر</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+                            ✏️
+                        </div>
+                    </button>
+                    
+                    <button onclick="cleanupStorage()" 
+                            class="w-full p-3 border border-slate-200 rounded-xl hover:bg-rose-50 text-right flex items-center justify-between">
+                        <div class="text-right">
+                            <div class="text-sm font-semibold text-slate-900">پاک‌سازی حافظه</div>
+                            <div class="text-[12px] text-slate-500">حذف تصاویر قدیمی</div>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
+                            🗑️
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal آپلود تصویر -->
+<div id="uploadModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div class="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-900">📤 آپلود تصویر جدید</h3>
+            <button onclick="closeUploadModal()" class="text-slate-400 hover:text-slate-600">
+                ✕
+            </button>
+        </div>
+        
+        <div class="p-6">
+            <div class="space-y-6">
+                <!-- مرحله ۱: انتخاب فایل -->
+                <div id="upload-step-1">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-900 mb-3">انتخاب فایل</label>
+                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-blue-500 transition-colors cursor-pointer"
+                             id="modal-upload-area"
+                             onclick="document.getElementById('file-input').click()">
+                            <div class="text-4xl mb-4">📁</div>
+                            <h5 class="text-sm font-semibold text-slate-900 mb-2">فایل را اینجا رها کنید</h5>
+                            <p class="text-sm text-slate-600 mb-4">یا برای انتخاب کلیک کنید</p>
+                            <div class="text-sm text-slate-500 space-y-1">
+                                <div>📏 حداکثر حجم: ۵۰MB</div>
+                                <div>📄 فرمت‌های مجاز: JPG, PNG, DICOM, PDF</div>
+                            </div>
+                        </div>
+                        <input type="file" 
+                               id="file-input" 
+                               class="hidden" 
+                               accept=".jpg,.jpeg,.png,.dcm,.dicom,.pdf"
+                               onchange="handleFileSelect(event)">
+                    </div>
+                    
+                    <!-- پیش‌نمایش فایل -->
+                    <div id="file-preview" class="hidden mt-4 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                                    📷
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900" id="file-name">--</div>
+                                    <div class="text-[12px] text-slate-500" id="file-size">--</div>
+                                </div>
+                            </div>
+                            <button onclick="removeFile()" class="text-rose-600 hover:text-rose-700">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <button onclick="nextUploadStep()" 
+                                class="w-full py-3 bg-slate-900 text-white rounded-xl hover:bg-slate-800 font-medium">
+                            مرحله بعد →
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- مرحله ۲: اطلاعات تصویر -->
+                <div id="upload-step-2" class="hidden space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-900 mb-2">نام تصویر</label>
+                            <input type="text" 
+                                   id="image-name"
+                                   class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none"
+                                   placeholder="مثال: OPG فک بالا">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-900 mb-2">نوع تصویر</label>
+                            <select id="image-type" 
+                                    class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none">
+                                <option value="">انتخاب کنید</option>
+                                <option value="opg">OPG (پانورامیک)</option>
+                                <option value="periapical">پری‌اپیکال</option>
+                                <option value="ct-scan">سی‌تی اسکن</option>
+                                <option value="bitewing">بایت وینگ</option>
+                                <option value="cephalometric">سفالومتری</option>
+                                <option value="other">سایر</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-900 mb-2">تاریخ تصویربرداری</label>
+                        <input type="date" 
+                               id="image-date"
+                               class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-900 mb-2">توضیحات (اختیاری)</label>
+                        <textarea id="image-description" 
+                                  rows="3"
+                                  class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none"
+                                  placeholder="توضیحاتی درباره این تصویر..."></textarea>
+                    </div>
+                    
+                    <div class="pt-4 flex gap-3">
+                        <button onclick="prevUploadStep()" 
+                                class="flex-1 py-3 border border-slate-200 rounded-xl hover:bg-slate-50">
+                            ← مرحله قبل
+                        </button>
+                        <button onclick="nextUploadStep()" 
+                                class="flex-1 py-3 bg-slate-900 text-white rounded-xl hover:bg-slate-800 font-medium">
+                            مرحله بعد →
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- مرحله ۳: تنظیمات اضافی -->
+                <div id="upload-step-3" class="hidden space-y-4">
+                    <div class="space-y-3">
+                        <h4 class="text-sm font-semibold text-slate-900">🏷️ برچسب‌ها (اختیاری)</h4>
+                        <div class="flex flex-wrap gap-2" id="tags-container">
+                            <!-- تگ‌ها با JS اضافه می‌شوند -->
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" 
+                                   id="new-tag"
+                                   placeholder="برچسب جدید..."
+                                   class="flex-1 px-3 py-2 border border-slate-200 rounded-lg">
+                            <button onclick="addTag()" 
+                                    class="px-3 py-2 border border-slate-200 rounded-lg hover:bg-slate-50">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <h4 class="text-sm font-semibold text-slate-900">⚙️ تنظیمات</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" id="auto-share" class="w-4 h-4 text-blue-600">
+                                <div>
+                                    <div class="text-sm font-medium text-slate-900">اشتراک خودکار با پزشک</div>
+                                    <div class="text-[12px] text-slate-500">تصویر بلافاصله برای پزشک معالج ارسال می‌شود</div>
+                                </div>
+                            </label>
+                            
+                            <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" id="add-annotation" class="w-4 h-4 text-blue-600">
+                                <div>
+                                    <div class="text-sm font-medium text-slate-900">افزودن توضیح اولیه</div>
+                                    <div class="text-[12px] text-slate-500">امکان اضافه کردن توضیح بعد از آپلود</div>
+                                </div>
+                            </label>
+                            
+                            <label class="flex items-center gap-3 p-3 border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer">
+                                <input type="checkbox" id="compress-image" class="w-4 h-4 text-blue-600" checked>
+                                <div>
+                                    <div class="text-sm font-medium text-slate-900">فشرده‌سازی تصویر</div>
+                                    <div class="text-[12px] text-slate-500">کاهش حجم فایل با حفظ کیفیت</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 flex gap-3">
+                        <button onclick="prevUploadStep()" 
+                                class="flex-1 py-3 border border-slate-200 rounded-xl hover:bg-slate-50">
+                            ← مرحله قبل
+                        </button>
+                        <button onclick="startUpload()" 
+                                class="flex-1 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 font-medium">
+                            ✅ شروع آپلود
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- مرحله ۴: در حال آپلود -->
+                <div id="upload-step-4" class="hidden space-y-4">
+                    <div class="text-center py-8">
+                        <div class="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">در حال آپلود...</h4>
+                        <p class="text-sm text-slate-600 mb-6" id="upload-status">آماده‌سازی فایل</p>
+                        
+                        <div class="w-full bg-slate-200 rounded-full h-2 mb-2">
+                            <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div class="text-sm text-slate-500" id="upload-percentage">0%</div>
+                    </div>
+                </div>
+                
+                <!-- مرحله ۵: تکمیل -->
+                <div id="upload-step-5" class="hidden space-y-4">
+                    <div class="text-center py-8">
+                        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                            ✅
+                        </div>
+                        <h4 class="text-lg font-semibold text-slate-900 mb-2">آپلود با موفقیت انجام شد</h4>
+                        <p class="text-sm text-slate-600 mb-6" id="success-message">تصویر شما با موفقیت آپلود شد</p>
+                        
+                        <div class="space-y-3">
+                            <button onclick="viewUploadedImage()" 
+                                    class="w-full py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 font-medium">
+                                👁️ مشاهده تصویر
+                            </button>
+                            <button onclick="closeUploadModal()" 
+                                    class="w-full py-3 border border-slate-200 rounded-xl hover:bg-slate-50">
+                                بازگشت به لیست
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal مشاهده تصویر -->
+<div id="viewModal" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4">
+    <div class="relative w-full max-w-6xl max-h-[90vh]">
+        <!-- نوار ابزار -->
+        <div class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button onclick="closeViewModal()" 
+                        class="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white backdrop-blur-sm">
+                    ✕
+                </button>
+                <h3 id="view-title" class="text-white font-semibold text-lg"></h3>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="downloadCurrentImage()" 
+                        class="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-lg backdrop-blur-sm flex items-center gap-2">
+                    ⬇️ دانلود
+                </button>
+                <button onclick="shareCurrentImage()" 
+                        class="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-lg backdrop-blur-sm flex items-center gap-2">
+                    📤 اشتراک
+                </button>
+                <button onclick="editCurrentImage()" 
+                        class="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-lg backdrop-blur-sm flex items-center gap-2">
+                    ✏️ ویرایش
+                </button>
+            </div>
+        </div>
+        
+        <!-- کانتینر تصویر -->
+        <div class="bg-black rounded-xl overflow-hidden">
+            <div id="image-viewer-container" class="flex items-center justify-center min-h-[70vh]">
+                <!-- تصویر با JS لود می‌شود -->
+            </div>
+            
+            <!-- اطلاعات پایین -->
+            <div class="p-4 bg-white/10 backdrop-blur-sm border-t border-white/20">
+                <div class="text-white text-sm grid grid-cols-1 md:grid-cols-4 gap-4" id="image-info">
+                    <!-- اطلاعات با JS پر می‌شود -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal اشتراک‌گذاری -->
+<div id="shareModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-slate-900">📤 اشتراک‌گذاری تصویر</h3>
+                <button onclick="closeShareModal()" class="text-slate-400 hover:text-slate-600">
+                    ✕
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                            📷
+                        </div>
+                        <div>
+                            <div class="text-sm font-medium text-slate-900" id="share-image-name">--</div>
+                            <div class="text-[12px] text-slate-500" id="share-image-info">--</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm text-slate-600 mb-2">اشتراک با</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="shareWithDoctor()" 
+                                class="p-3 border border-slate-200 rounded-xl hover:bg-slate-50 text-center">
+                            <div class="text-2xl mb-2">👨‍⚕️</div>
+                            <div class="text-sm font-medium text-slate-900">پزشک</div>
+                        </button>
+                        <button onclick="shareWithEmail()" 
+                                class="p-3 border border-slate-200 rounded-xl hover:bg-slate-50 text-center">
+                            <div class="text-2xl mb-2">📧</div>
+                            <div class="text-sm font-medium text-slate-900">ایمیل</div>
+                        </button>
+                        <button onclick="shareWithWhatsApp()" 
+                                class="p-3 border border-slate-200 rounded-xl hover:bg-slate-50 text-center">
+                            <div class="text-2xl mb-2">💬</div>
+                            <div class="text-sm font-medium text-slate-900">واتساپ</div>
+                        </button>
+                        <button onclick="copyImageLink()" 
+                                class="p-3 border border-slate-200 rounded-xl hover:bg-slate-50 text-center">
+                            <div class="text-2xl mb-2">🔗</div>
+                            <div class="text-sm font-medium text-slate-900">کپی لینک</div>
+                        </button>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm text-slate-600 mb-2">پیام همراه</label>
+                    <textarea id="share-message" 
+                              rows="3"
+                              class="w-full px-4 py-2 border border-slate-200 rounded-xl text-sm"
+                              placeholder="پیامی برای دریافت کننده..."></textarea>
+                </div>
+                
+                <div>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="share-expiry" checked class="w-4 h-4 text-blue-600">
+                        <span class="text-sm text-slate-700">لینک بعد از ۷ روز منقضی شود</span>
+                    </label>
+                </div>
+                
+                <div class="pt-4 flex gap-3">
+                    <button onclick="closeShareModal()" 
+                            class="flex-1 py-2.5 border border-slate-200 rounded-xl hover:bg-slate-50">
+                        انصراف
+                    </button>
+                    <button onclick="confirmShare()" 
+                            class="flex-1 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700">
+                        اشتراک‌گذاری
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal مقایسه -->
+<div id="compareModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl w-full max-w-6xl max-h-[90vh] overflow-y-auto">
+        <div class="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-900">⚖️ مقایسه تصاویر</h3>
+            <div class="flex items-center gap-2">
+                <button onclick="exportComparison()" 
+                        class="px-3 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50 text-sm">
+                    📄 خروجی
+                </button>
+                <button onclick="closeCompareModal()" class="text-slate-400 hover:text-slate-600">
+                    ✕
+                </button>
+            </div>
+        </div>
+        
+        <div class="p-6">
+            <!-- با JS پر می‌شود -->
+        </div>
+    </div>
+</div>
+
+<!-- Modal مدیریت انواع -->
+<div id="typesModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md">
+        <div class="sticky top-0 bg-white border-b border-slate-200 p-6 flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-900">🗂️ مدیریت انواع تصاویر</h3>
+            <button onclick="closeTypesModal()" class="text-slate-400 hover:text-slate-600">
+                ✕
+            </button>
+        </div>
+        
+        <div class="p-6">
+            <!-- با JS پر می‌شود -->
+        </div>
+    </div>
+</div>
+
+<!-- Modal بارگذاری -->
+<div id="loadingModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl p-8 text-center">
+        <div class="w-12 h-12 border-4 border-slate-900 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+        <div class="text-slate-700" id="loading-text">در حال بارگذاری...</div>
+    </div>
+</div>

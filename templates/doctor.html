@@ -1,0 +1,275 @@
+<section id="doctors-page" 
+         data-title="مدیریت پزشکان" 
+         data-breadcrumb="پزشکان / لیست پزشکان"
+         data-script="doctor"
+         class="max-w-7xl mx-auto">
+
+    <!-- هدر صفحه -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-900">👨‍⚕️ مدیریت پزشکان</h2>
+        <p class="text-slate-600 mt-1">مدیریت اطلاعات پزشکان و متخصصین کلینیک</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <!-- تعداد پزشکان -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">تعداد پزشکان</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="doctors-count">8</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        فعال: <span class="text-emerald-600 font-semibold" id="active-doctors">7</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center ring-1 ring-indigo-100">
+                    👨‍⚕️
+                </div>
+            </div>
+        </div>
+
+        <!-- تخصص‌ها -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">تخصص‌ها</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="specialties-count">5</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        متداول: <span class="text-blue-600 font-semibold" id="common-specialty">جراح لثه</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center ring-1 ring-blue-100">
+                    🩺
+                </div>
+            </div>
+        </div>
+
+        <!-- میانگین نوبت -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">میانگین نوبت روزانه</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="avg-appointments">14</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        این هفته: <span class="text-emerald-600 font-semibold" id="week-change">+12%</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center ring-1 ring-emerald-100">
+                    📊
+                </div>
+            </div>
+        </div>
+
+        <!-- درآمد ماه -->
+
+    </div>
+
+    <!-- دو ستون: جدول + اطلاعات جانبی -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- جدول اصلی  -->
+        <div class="lg:col-span-2">
+            <!-- کارت جدول -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+                <!-- هدر جدول -->
+                <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">لیست پزشکان</h3>
+                        <p class="text-[12px] text-slate-500 mt-1">مدیریت و پیگیری اطلاعات پزشکان کلینیک</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="exportDoctors()" class="text-sm px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+                            <span>📤</span>
+                            <span>خروجی</span>
+                        </button>
+                        <button onclick="openAddDoctorModal()" class="text-sm px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 flex items-center gap-2">
+                            <span>+</span>
+                            <span>پزشک جدید</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- فیلترها -->
+                <div class="p-4 border-b border-slate-200 bg-slate-50/50">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-[12px] text-slate-500 mb-1">جستجو</label>
+                            <input type="text" id="searchDoctors" placeholder="نام، تخصص یا شماره نظام..." 
+                                   class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-[12px] text-slate-500 mb-1">تخصص</label>
+                            <select id="filterSpecialty" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                                <option value="">همه تخصص‌ها</option>
+                                <option value="جراح لثه">جراح لثه</option>
+                                <option value="ارتدنسی">ارتدنسی</option>
+                                <option value="درمان ریشه">درمان ریشه</option>
+                                <option value="پروتز">پروتز</option>
+                                <option value="کودکان">کودکان</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[12px] text-slate-500 mb-1">وضعیت</label>
+                            <select id="filterStatus" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                                <option value="">همه وضعیت‌ها</option>
+                                <option value="active">فعال</option>
+                                <option value="inactive">غیرفعال</option>
+                                <option value="vacation">مرخصی</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="filterDoctors()" class="w-full px-3 py-2 text-sm bg-slate-900 text-white rounded-xl hover:bg-slate-800 flex items-center justify-center gap-2">
+                                <span>🔍</span>
+                                <span>جستجو</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول -->
+                <div class="overflow-x-auto" id="doctors-table-container">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-slate-50">
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">پزشک</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">تخصص</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">شماره نظام</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">تماس</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">وضعیت</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doctors-table-body">
+                            <!--  JS   -->
+                            <tr>
+                                <td colspan="6" class="p-8 text-center">
+                                    <div class="w-8 h-8 border-3 border-slate-900 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+                                    <div class="text-slate-500">در حال بارگذاری پزشکان...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- فوتر جدول -->
+                <div class="p-4 border-t border-slate-200 flex items-center justify-between">
+                    <div class="text-[12px] text-slate-500" id="doctors-summary">
+                        در حال بارگذاری...
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="previousPage()" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center">
+                            ←
+                        </button>
+                        <span class="text-sm text-slate-700">
+                            صفحه <span id="current-page">1</span>
+                        </span>
+                        <button onclick="nextPage()" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center">
+                            →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ستون سمت چپ  -->
+        <div class="space-y-6">
+            <!-- کارت آمار پزشکان -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">آمار پزشکان</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">بررسی ماهانه</p>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">پرکارترین</span>
+                            <span class="font-semibold text-slate-900" id="busiest-doctor">دکتر رضایی</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-indigo-600 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">میانگین نوبت روزانه</span>
+                            <span class="font-semibold text-slate-900" id="avg-daily">14</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-600 rounded-full" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">راضی‌ترین بیماران</span>
+                            <span class="font-semibold text-slate-900" id="top-rated">دکتر صالحی</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-amber-600 rounded-full" style="width: 94%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 border-t border-slate-200">
+                        <button onclick="viewDoctorsReport()" class="w-full px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm">
+                            مشاهده گزارش کامل
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت تخصص‌ها -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">توزیع تخصص‌ها</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">بر اساس تعداد پزشکان</p>
+                </div>
+                <div class="p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
+                            <span class="text-sm text-slate-700">جراح لثه</span>
+                        </div>
+                        <span class="text-sm font-semibold text-slate-900">3</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                            <span class="text-sm text-slate-700">ارتدنسی</span>
+                        </div>
+                        <span class="text-sm font-semibold text-slate-900">2</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                            <span class="text-sm text-slate-700">درمان ریشه</span>
+                        </div>
+                        <span class="text-sm font-semibold text-slate-900">2</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                            <span class="text-sm text-slate-700">پروتز</span>
+                        </div>
+                        <span class="text-sm font-semibold text-slate-900">1</span>
+                    </div>
+                    
+                    <div class="pt-4 border-t border-slate-200">
+                        <button onclick="viewSpecialties()" class="w-full px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm">
+                            مدیریت تخصص‌ها
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal اضافه کردن پزشک -->
+<div id="addDoctorModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md">
+        <!-- Modal content will be loaded by JS -->
+    </div>
+</div>            

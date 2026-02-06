@@ -1,0 +1,469 @@
+<section id="payments-page" 
+         data-title="مدیریت پرداخت‌ها" 
+         data-breadcrumb="مالی / پرداخت‌ها"
+         data-script="payments"
+         class="max-w-7xl mx-auto">
+
+    <!-- هدر صفحه -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-900">💳 سیستم پرداخت‌ها و مالی</h2>
+        <p class="text-slate-600 mt-1">مدیریت پرداخت‌های بیماران و حقوق پرسنل</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <!-- درآمد امروز -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">درآمد امروز</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="today-income">4.2M</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        پرداخت‌ها: <span class="text-emerald-600 font-semibold" id="today-payments">18</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center ring-1 ring-emerald-100">
+                    📈
+                </div>
+            </div>
+        </div>
+
+        <!-- پرداخت‌های معوق -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">پرداخت‌های معوق</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="pending-payments">3</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        مبلغ: <span class="text-amber-600 font-semibold" id="pending-amount">2.1M</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center ring-1 ring-amber-100">
+                    ⏳
+                </div>
+            </div>
+        </div>
+
+        <!-- حقوق این ماه -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">حقوق این ماه</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="monthly-salary">48.5M</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        پرداخت شده: <span class="text-blue-600 font-semibold" id="paid-salary">42.3M</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center ring-1 ring-blue-100">
+                    💼
+                </div>
+            </div>
+        </div>
+
+        <!-- مانده حساب -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">مانده حساب کلینیک</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="account-balance">156.8M</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        خالص: <span class="text-rose-600 font-semibold" id="net-balance">تومان</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center ring-1 ring-rose-100">
+                    🏦
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تب‌های اصلی -->
+    <div class="mb-6">
+        <div class="border-b border-slate-200">
+            <nav class="-mb-px flex space-x-8 space-x-reverse">
+                <button id="tab-patients" 
+                        class="tab-button active py-3 px-4 border-b-2 font-medium text-sm"
+                        onclick="switchTab('patients')">
+                    💳 پرداخت‌های بیماران
+                </button>
+                <button id="tab-salaries" 
+                        class="tab-button py-3 px-4 border-b-2 border-transparent font-medium text-sm text-slate-500 hover:text-slate-700 hover:border-slate-300"
+                        onclick="switchTab('salaries')">
+                    💼 حقوق پرسنل
+                </button>
+                <button id="tab-invoices" 
+                        class="tab-button py-3 px-4 border-b-2 border-transparent font-medium text-sm text-slate-500 hover:text-slate-700 hover:border-slate-300"
+                        onclick="switchTab('invoices')">
+                    🧾 فاکتورها
+                </button>
+                <button id="tab-expenses" 
+                        class="tab-button py-3 px-4 border-b-2 border-transparent font-medium text-sm text-slate-500 hover:text-slate-700 hover:border-slate-300"
+                        onclick="switchTab('expenses')">
+                    📉 هزینه‌ها
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- محتوای تب بیماران -->
+    <div id="patients-content" class="tab-content active">
+        <!-- کارت پرداخت‌های بیماران -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden mb-6">
+            <!-- هدر -->
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">💳 پرداخت‌های بیماران</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">مدیریت و پیگیری پرداخت‌های دریافتی از بیماران</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="exportPayments()" 
+                            class="text-sm px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+                        <span>📤</span>
+                        <span>خروجی</span>
+                    </button>
+                    <button onclick="recordPayment()" 
+                            class="text-sm px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 flex items-center gap-2">
+                        <span>+</span>
+                        <span>ثبت پرداخت</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- فیلترها -->
+            <div class="p-4 border-b border-slate-200 bg-slate-50/50">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-[12px] text-slate-500 mb-1">جستجو</label>
+                        <input type="text" id="search-payments" 
+                               placeholder="نام بیمار، شماره فاکتور..." 
+                               class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-[12px] text-slate-500 mb-1">وضعیت</label>
+                        <select id="filter-payment-status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                            <option value="">همه وضعیت‌ها</option>
+                            <option value="paid">پرداخت شده</option>
+                            <option value="pending">در انتظار</option>
+                            <option value="failed">ناموفق</option>
+                            <option value="partial">قسطی</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[12px] text-slate-500 mb-1">از تاریخ</label>
+                        <input type="date" id="filter-payment-from" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="filterPayments()" 
+                                class="w-full px-3 py-2 text-sm bg-slate-900 text-white rounded-xl hover:bg-slate-800 flex items-center justify-center gap-2">
+                            <span>🔍</span>
+                            <span>جستجو</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول پرداخت‌ها -->
+            <div class="overflow-x-auto" id="payments-table-container">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-slate-50">
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">بیمار</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">خدمات</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">مبلغ</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">تاریخ</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">روش پرداخت</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">وضعیت</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payments-table-body">
+                        <!-- با JS پر می‌شود -->
+                        <tr>
+                            <td colspan="7" class="p-8 text-center">
+                                <div class="w-8 h-8 border-3 border-slate-900 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+                                <div class="text-slate-500">در حال بارگذاری پرداخت‌ها...</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- فوتر -->
+            <div class="p-4 border-t border-slate-200 flex items-center justify-between">
+                <div class="text-[12px] text-slate-500" id="payments-summary">
+                    در حال بارگذاری...
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="previousPaymentsPage()" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center">
+                        ←
+                    </button>
+                    <span class="text-sm text-slate-700">
+                        صفحه <span id="current-payment-page">1</span>
+                    </span>
+                    <button onclick="nextPaymentsPage()" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center">
+                        →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- خلاصه مالی -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- کارت خلاصه ماه -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-sm font-semibold text-slate-900">📅 خلاصه این ماه</h4>
+                    <span class="text-xs text-slate-500">بهمن ۱۴۰۲</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-600">کل پرداخت‌ها</span>
+                        <span class="text-sm font-semibold text-slate-900">85.3M</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-600">پرداخت‌های موفق</span>
+                        <span class="text-sm font-semibold text-emerald-700">82.1M</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-600">پرداخت‌های معوق</span>
+                        <span class="text-sm font-semibold text-amber-700">3.2M</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-600">میانگین هر پرداخت</span>
+                        <span class="text-sm font-semibold text-blue-700">475K</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت روش‌های پرداخت -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+                <div class="mb-4">
+                    <h4 class="text-sm font-semibold text-slate-900">💳 روش‌های پرداخت</h4>
+                    <p class="text-[12px] text-slate-500">توزیع بر اساس روش پرداخت</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                            <span class="text-sm text-slate-700">کارت بانکی</span>
+                        </div>
+                        <span class="text-sm font-semibold text-slate-900">65%</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                            <span class="text-sm text-slate-700">نقدی</span>
+                        </div>
+                        <span class="text-sm font-semibold text-slate-900">25%</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                            <span class="text-sm text-slate-700">آنلاین</span>
+                        </div>
+                        <span class="text-sm font-semibold text-slate-900">8%</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 rounded-full bg-purple-500"></div>
+                            <span class="text-sm text-slate-700">قسطی</span>
+                        </div>
+                        <span class="text-sm font-semibold text-slate-900">2%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت پرداخت سریع -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+                <div class="mb-4">
+                    <h4 class="text-sm font-semibold text-slate-900">⚡ پرداخت سریع</h4>
+                    <p class="text-[12px] text-slate-500">ثبت سریع پرداخت جدید</p>
+                </div>
+                <div class="space-y-3">
+                    <input type="text" placeholder="نام بیمار" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
+                    <input type="number" placeholder="مبلغ (تومان)" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
+                    <select class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
+                        <option>روش پرداخت</option>
+                        <option>نقدی</option>
+                        <option>کارت بانکی</option>
+                        <option>آنلاین</option>
+                    </select>
+                    <button onclick="quickPayment()" class="w-full px-3 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 text-sm">
+                        ثبت سریع
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوای تب حقوق -->
+    <div id="salaries-content" class="tab-content hidden">
+        <!-- کارت حقوق پرسنل -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+            <!-- هدر -->
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">💼 مدیریت حقوق پرسنل</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">پرداخت حقوق، اضافه کاری و پاداش کارمندان</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="processPayroll()" 
+                            class="text-sm px-4 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-2">
+                        <span>💰</span>
+                        <span>پرداخت حقوق</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- فیلترها -->
+            <div class="p-4 border-b border-slate-200 bg-slate-50/50">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-[12px] text-slate-500 mb-1">ماه</label>
+                        <select id="filter-salary-month" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                            <option value="1402/11">بهمن ۱۴۰۲</option>
+                            <option value="1402/10">دی ۱۴۰۲</option>
+                            <option value="1402/09">آذر ۱۴۰۲</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[12px] text-slate-500 mb-1">وضعیت پرداخت</label>
+                        <select id="filter-salary-status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                            <option value="">همه وضعیت‌ها</option>
+                            <option value="paid">پرداخت شده</option>
+                            <option value="pending">در انتظار</option>
+                            <option value="draft">پیش‌نویس</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="filterSalaries()" 
+                                class="w-full px-3 py-2 text-sm bg-slate-900 text-white rounded-xl hover:bg-slate-800">
+                            اعمال فیلتر
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول حقوق -->
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-slate-50">
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">کارمند</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">حقوق پایه</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">اضافه کاری</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">پاداش</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">کسورات</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">خالص</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">وضعیت</th>
+                            <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salaries-table-body">
+                        <!-- با JS پر می‌شود -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- خلاصه حقوق -->
+            <div class="p-5 border-t border-slate-200 bg-slate-50">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="p-3 bg-blue-50 rounded-xl">
+                        <div class="text-sm text-blue-700">کل حقوق این ماه</div>
+                        <div class="text-xl font-bold text-blue-900" id="total-salary">48.5M</div>
+                    </div>
+                    <div class="p-3 bg-emerald-50 rounded-xl">
+                        <div class="text-sm text-emerald-700">پرداخت شده</div>
+                        <div class="text-xl font-bold text-emerald-900" id="paid-total">42.3M</div>
+                    </div>
+                    <div class="p-3 bg-amber-50 rounded-xl">
+                        <div class="text-sm text-amber-700">در انتظار</div>
+                        <div class="text-xl font-bold text-amber-900" id="pending-total">6.2M</div>
+                    </div>
+                    <div class="p-3 bg-purple-50 rounded-xl">
+                        <div class="text-sm text-purple-700">میانگین هر کارمند</div>
+                        <div class="text-xl font-bold text-purple-900" id="avg-salary">3.1M</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوای تب فاکتورها -->
+    <div id="invoices-content" class="tab-content hidden">
+        <!-- کارت فاکتورها -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+            <!-- هدر -->
+            <div class="p-5 border-b border-slate-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">🧾 فاکتورها و صورتحساب‌ها</h3>
+                        <p class="text-[12px] text-slate-500 mt-1">مدیریت فاکتورهای صادر شده و پرداخت‌های قسطی</p>
+                    </div>
+                    <button onclick="createInvoice()" 
+                            class="text-sm px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 flex items-center gap-2">
+                        <span>+</span>
+                        <span>ایجاد فاکتور</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- محتوای فاکتورها -->
+            <div class="p-8 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-2xl">
+                    🧾
+                </div>
+                <h4 class="text-lg font-semibold text-slate-900 mb-2">سیستم فاکتورگذاری</h4>
+                <p class="text-slate-600 mb-6">برای ایجاد و مدیریت فاکتورها، از این بخش استفاده کنید.</p>
+                <button onclick="generateSampleInvoices()" 
+                        class="px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700">
+                    مشاهده نمونه فاکتورها
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- محتوای تب هزینه‌ها -->
+    <div id="expenses-content" class="tab-content hidden">
+        <!-- کارت هزینه‌ها -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+            <!-- هدر -->
+            <div class="p-5 border-b border-slate-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">📉 هزینه‌های عملیاتی</h3>
+                        <p class="text-[12px] text-slate-500 mt-1">مدیریت هزینه‌های جاری کلینیک</p>
+                    </div>
+                    <button onclick="addExpense()" 
+                            class="text-sm px-4 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 flex items-center gap-2">
+                        <span>+</span>
+                        <span>ثبت هزینه</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- محتوای هزینه‌ها -->
+            <div class="p-8 text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">
+                    📉
+                </div>
+                <h4 class="text-lg font-semibold text-slate-900 mb-2">سیستم مدیریت هزینه</h4>
+                <p class="text-slate-600 mb-6">برای ثبت و مدیریت هزینه‌های عملیاتی کلینیک استفاده کنید.</p>
+                <button onclick="viewExpenseReport()" 
+                        class="px-6 py-3 bg-rose-600 text-white rounded-xl hover:bg-rose-700">
+                    مشاهده گزارش هزینه‌ها
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal ثبت پرداخت -->
+<div id="paymentModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <!-- با JS پر می‌شود -->
+</div>
+
+<!-- Modal جزئیات حقوق -->
+<div id="salaryDetailModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <!-- با JS پر می‌شود -->
+</div>

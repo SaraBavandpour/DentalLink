@@ -1,0 +1,13 @@
+{
+  "name": "dentallink",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/tailwind.css -o ./static/css/dist.css --minify",
+    "watch:css": "tailwindcss -i ./src/tailwind.css -o ./static/css/dist.css --watch"
+  },
+  "devDependencies": {
+    "caniuse-lite": "^1.0.30001766",
+    "tailwindcss": "^3.4.19"
+  }
+}

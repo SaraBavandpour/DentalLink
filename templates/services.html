@@ -1,0 +1,374 @@
+<section id="services-page" 
+         data-title="مدیریت خدمات" 
+         data-breadcrumb="خدمات / لیست خدمات"
+         data-script="services"
+         class="max-w-7xl mx-auto">
+
+    <!-- هدر صفحه -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-slate-900">🛠️ مدیریت خدمات کلینیک</h2>
+        <p class="text-slate-600 mt-1">مدیریت خدمات دندانپزشکی، قیمت‌گذاری و دسته‌بندی</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <!-- تعداد خدمات -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">تعداد خدمات</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="total-services">28</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        فعال: <span class="text-emerald-600 font-semibold" id="active-services">26</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center ring-1 ring-indigo-100">
+                    📋
+                </div>
+            </div>
+        </div>
+
+        <!-- میانگین قیمت -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">میانگین قیمت</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="avg-price">850,000</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        تومان: <span class="text-blue-600 font-semibold" id="price-unit">تومان</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center ring-1 ring-blue-100">
+                    💰
+                </div>
+            </div>
+        </div>
+
+        <!-- پرطرفدارترین -->
+        <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 p-5">
+            <div class="flex items-start justify-between">
+                <div>
+                    <div class="text-[12px] text-slate-500">پرطرفدارترین</div>
+                    <div class="mt-2 text-2xl font-bold text-slate-900" id="popular-service">جرم‌گیری</div>
+                    <div class="mt-2 text-[12px] text-slate-500">
+                        ماه گذشته: <span class="text-emerald-600 font-semibold" id="popular-count">142</span>
+                    </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center ring-1 ring-emerald-100">
+                    ⭐
+                </div>
+            </div>
+        </div>
+
+        <!-- درآمد خدمات -->
+        
+        </div>
+    </div>
+
+    <!-- دو ستون: جدول خدمات + دسته‌بندی -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- جدول اصلی خدمات (دو سوم صفحه) -->
+        <div class="lg:col-span-2">
+            <!-- کارت جدول خدمات -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200 overflow-hidden">
+                <!-- هدر جدول -->
+                <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">📋 لیست خدمات دندانپزشکی</h3>
+                        <p class="text-[12px] text-slate-500 mt-1">مدیریت و ویرایش خدمات کلینیک</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="exportServices()" 
+                                class="text-sm px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+                            <span>📤</span>
+                            <span>خروجی</span>
+                        </button>
+                        <button onclick="openAddServiceModal()" 
+                                class="text-sm px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 flex items-center gap-2">
+                            <span>+</span>
+                            <span>خدمات جدید</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- فیلترها و جستجو -->
+                <div class="p-4 border-b border-slate-200 bg-slate-50/50">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-[12px] text-slate-500 mb-1">جستجو</label>
+                            <input type="text" id="search-services" 
+                                   placeholder="نام خدمات، کد یا توضیحات..." 
+                                   class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-[12px] text-slate-500 mb-1">دسته‌بندی</label>
+                            <select id="filter-category" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                                <option value="">همه دسته‌ها</option>
+                                <option value="prevention">پیشگیری</option>
+                                <option value="treatment">درمانی</option>
+                                <option value="surgery">جراحی</option>
+                                <option value="cosmetic">زیبایی</option>
+                                <option value="children">کودکان</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[12px] text-slate-500 mb-1">وضعیت</label>
+                            <select id="filter-status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                                <option value="">همه وضعیت‌ها</option>
+                                <option value="active">فعال</option>
+                                <option value="inactive">غیرفعال</option>
+                                <option value="promotion">تخفیف دار</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="filterServices()" 
+                                    class="w-full px-3 py-2 text-sm bg-slate-900 text-white rounded-xl hover:bg-slate-800 flex items-center justify-center gap-2">
+                                <span>🔍</span>
+                                <span>جستجو</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول خدمات -->
+                <div class="overflow-x-auto" id="services-table-container">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-slate-50">
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">خدمات</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">دسته‌بندی</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">قیمت</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">مدت زمان</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">وضعیت</th>
+                                <th class="p-4 text-right text-sm font-semibold text-slate-700 border-b border-slate-200 whitespace-nowrap">عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="services-table-body">
+                            <!-- با JS پر می‌شود -->
+                            <tr>
+                                <td colspan="6" class="p-8 text-center">
+                                    <div class="w-8 h-8 border-3 border-slate-900 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+                                    <div class="text-slate-500">در حال بارگذاری خدمات...</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- فوتر جدول -->
+                <div class="p-4 border-t border-slate-200 flex items-center justify-between">
+                    <div class="text-[12px] text-slate-500" id="services-summary">
+                        در حال بارگذاری...
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="previousServicesPage()" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center">
+                            ←
+                        </button>
+                        <span class="text-sm text-slate-700">
+                            صفحه <span id="current-service-page">1</span>
+                        </span>
+                        <button onclick="nextServicesPage()" class="w-8 h-8 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center justify-center">
+                            →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ستون سمت چپ (یک سوم صفحه) - دسته‌بندی و آمار -->
+        <div class="space-y-6">
+            <!-- کارت دسته‌بندی خدمات -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">🗂️ دسته‌بندی خدمات</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">تعداد خدمات در هر دسته</p>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="space-y-3">
+                        <!-- دسته پیشگیری -->
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-blue-50/50 border border-blue-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+                                    🛡️
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">پیشگیری</div>
+                                    <div class="text-[12px] text-slate-600">جرم‌گیری، معاینه</div>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">8</span>
+                        </div>
+                        
+                        <!-- دسته درمانی -->
+                        <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 border border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                    🏥
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">درمانی</div>
+                                    <div class="text-[12px] text-slate-600">پرکردن، عصب‌کشی</div>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">7</span>
+                        </div>
+                        
+                        <!-- دسته جراحی -->
+                        <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 border border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
+                                    🔪
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">جراحی</div>
+                                    <div class="text-[12px] text-slate-600">کشیدن، ایمپلنت</div>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">6</span>
+                        </div>
+                        
+                        <!-- دسته زیبایی -->
+                        <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 border border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center">
+                                    ✨
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">زیبایی</div>
+                                    <div class="text-[12px] text-slate-600">لمینت، بلیچینگ</div>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">5</span>
+                        </div>
+                        
+                        <!-- دسته کودکان -->
+                        <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 border border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+                                    👶
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-slate-900">کودکان</div>
+                                    <div class="text-[12px] text-slate-600">مخصوص کودکان</div>
+                                </div>
+                            </div>
+                            <span class="text-sm font-bold text-slate-900">2</span>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 border-t border-slate-200">
+                        <button onclick="manageCategories()" class="w-full px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-sm">
+                            مدیریت دسته‌بندی‌ها
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت آمار خدمات -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">📊 آمار خدمات</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">ماه جاری</p>
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">بیشترین فروش</span>
+                            <span class="font-semibold text-slate-900">جرم‌گیری</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-indigo-600 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">کمترین فروش</span>
+                            <span class="font-semibold text-slate-900">ایمپلنت</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-rose-600 rounded-full" style="width: 15%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">بیشترین درآمد</span>
+                            <span class="font-semibold text-slate-900">لمینت سرامیکی</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-600 rounded-full" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-slate-600">میانگین مدت</span>
+                            <span class="font-semibold text-slate-900">۴۵ دقیقه</span>
+                        </div>
+                        <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-600 rounded-full" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 border-t border-slate-200">
+                        <button onclick="viewServicesReport()" class="w-full px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm">
+                            گزارش کامل فروش
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارت تنظیمات قیمت -->
+            <div class="bg-white rounded-2xl shadow-card ring-1 ring-slate-200">
+                <div class="p-5 border-b border-slate-200">
+                    <h3 class="text-base font-bold text-slate-900">⚙️ تنظیمات قیمت</h3>
+                    <p class="text-[12px] text-slate-500 mt-1">به‌روزرسانی دسته‌جمعی</p>
+                </div>
+                <div class="p-5 space-y-3">
+                    <div>
+                        <label class="block text-sm text-slate-600 mb-1">افزایش درصدی قیمت</label>
+                        <div class="flex items-center gap-2">
+                            <input type="number" id="price-increase" 
+                                   class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm" 
+                                   placeholder="10" min="1" max="100">
+                            <span class="text-sm text-slate-600">%</span>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-slate-600 mb-1">دسته‌بندی مورد نظر</label>
+                        <select id="target-category" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm">
+                            <option value="all">همه خدمات</option>
+                            <option value="prevention">پیشگیری</option>
+                            <option value="treatment">درمانی</option>
+                            <option value="surgery">جراحی</option>
+                            <option value="cosmetic">زیبایی</option>
+                        </select>
+                    </div>
+                    
+                    <div class="pt-2">
+                        <button onclick="applyPriceIncrease()" class="w-full px-3 py-2 rounded-xl bg-amber-600 text-white hover:bg-amber-700 text-sm">
+                            اعمال افزایش قیمت
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal اضافه کردن خدمات -->
+<div id="addServiceModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <!-- با JS پر می‌شود -->
+</div>
+
+<!-- Modal ویرایش خدمات -->
+<div id="editServiceModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <!-- با JS پر می‌شود -->
+</div>
+
+<!-- Modal مدیریت دسته‌بندی -->
+<div id="categoriesModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <!-- با JS پر می‌شود -->
+</div>
